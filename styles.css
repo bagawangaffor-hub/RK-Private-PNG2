@@ -1,0 +1,837 @@
+/* ==========================================================================
+   Car Insurance Renewal Quote App - Stylesheet
+   ========================================================================== */
+
+:root {
+  --navy-dark: #033252;
+  --navy-primary: #063b5d;
+  --teal-accent: #00878e;
+  --teal-light: #e6f4f6;
+  --gold-accent: #fbaf17;
+  --gold-dark: #d89100;
+  --green-ncb: #269547;
+  --yellow-box-bg: #fff9eb;
+  --yellow-box-border: #f3c465;
+  --green-box-bg: #edf7f0;
+  --green-box-border: #9fd7b2;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --bg-sidebar: #0f172a;
+  --bg-stage: #f1f5f9;
+  --card-width: 780px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0b1329;
+  color: #f8fafc;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* App Split Screen Layout */
+.app-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Sidebar Editor Form */
+.editor-sidebar {
+  width: 440px;
+  min-width: 380px;
+  background-color: #0f172a;
+  border-right: 1px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 1.25rem 1.5rem;
+  background-color: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold-accent);
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.sidebar-header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.sidebar-header .subtitle {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: flex-col;
+  gap: 0.75rem;
+}
+
+/* Custom Scrollbar */
+.sidebar-content::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-content::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+/* Form Cards & Details Accordions */
+.control-card, .form-section {
+  background: #182238;
+  border: 1px solid #263554;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.highlight-card {
+  background: linear-gradient(135deg, #182747 0%, #111a2e 100%);
+  border: 1px solid #3b82f6;
+  padding: 1rem;
+}
+
+.card-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #93c5fd;
+  margin-bottom: 0.75rem;
+}
+
+.button-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.form-section summary {
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  cursor: pointer;
+  background-color: #1e293b;
+  user-select: none;
+  border-bottom: 1px solid #263554;
+}
+.form-section summary:hover {
+  background-color: #27354d;
+}
+
+.section-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0.45rem 0.65rem;
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.checkbox-group {
+  padding: 0.25rem 0;
+}
+
+.switch-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+/* Insurer Edit Cards inside Sidebar */
+.insurer-edit-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.insurer-edit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #1e293b;
+}
+.insurer-edit-header h4 {
+  font-size: 0.85rem;
+  color: var(--gold-accent);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+  flex: 1;
+}
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-secondary {
+  background-color: #334155;
+  color: #f8fafc;
+}
+.btn-secondary:hover {
+  background-color: #475569;
+}
+
+.btn-sm {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+.btn-icon {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn-icon:hover {
+  background: #334155;
+}
+
+/* Preview Stage Right Side */
+.preview-stage {
+  flex: 1;
+  background-color: var(--bg-stage);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.preview-toolbar {
+  height: 48px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  color: var(--text-dark);
+}
+
+.toolbar-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+#zoomLevelText {
+  min-width: 45px;
+  text-align: center;
+  font-weight: 600;
+  color: #475569;
+}
+
+.preview-viewport {
+  flex: 1;
+  overflow: auto;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ==========================================================================
+   EXACT QUOTE CANVAS CARD STYLING (Pixel-perfect replica)
+   ========================================================================== */
+
+.quote-card-canvas {
+  width: var(--card-width);
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  color: var(--text-dark);
+  transform-origin: top center;
+  transition: transform 0.1s ease-out;
+}
+
+/* 1. Header Branding */
+.card-brand-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.25rem;
+}
+
+.brand-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.logo-graphic {
+  width: 44px;
+  height: 44px;
+}
+.logo-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.brand-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--navy-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.brand-subtext {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--teal-accent);
+  letter-spacing: 0.04em;
+}
+
+.quote-header-meta {
+  text-align: right;
+}
+
+.main-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.quote-ref-line {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-top: 0.15rem;
+}
+
+/* 2. Customer Banner (Dark Blue Card) */
+.customer-banner {
+  background: var(--navy-dark);
+  border-radius: 14px;
+  padding: 1.15rem 1.35rem;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 0.75rem 1rem;
+  position: relative;
+}
+
+.customer-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.vehicle-model {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold-accent);
+  margin-top: 0.2rem;
+}
+
+.reg-badge {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--navy-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.2rem 0.75rem;
+  border-radius: 20px;
+  margin-top: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.policy-status-col {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.expiry-block {
+  text-align: right;
+}
+
+.label-tiny {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.expiry-date {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+
+}
+
+.days-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold-accent);
+  margin-top: 0.15rem;
+}
+
+/* Green NCB Card */
+.ncb-green-card {
+  background: var(--green-ncb);
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  text-align: center;
+  min-width: 110px;
+}
+
+.ncb-header {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #d1fae5;
+}
+
+.ncb-rate {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+  margin: 0.1rem 0;
+}
+
+.ncb-saves {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #e2f7e7;
+}
+
+.banner-bottom-disclaimer {
+  grid-column: 1 / -1;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.5rem;
+  font-weight: 400;
+}
+
+/* 3. Insurers Comparison Table */
+.comparison-table-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.quote-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.quote-table th, 
+.quote-table td {
+  padding: 0.45rem 0.5rem;
+  font-size: 0.8rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.quote-table .row-label-cell {
+  text-align: left;
+  padding-left: 0.25rem;
+  width: 26%;
+}
+
+/* Row Title & Subtitle Styling */
+.row-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy-primary);
+  line-height: 1.2;
+}
+
+.row-title.bold {
+  font-weight: 700;
+}
+
+.row-sub {
+  font-size: 0.65rem;
+  color: #64748b;
+  line-height: 1.1;
+  margin-top: 0.1rem;
+}
+
+.row-sub.light {
+  color: #94a3b8;
+}
+
+/* Header Insurers */
+.best-price-row td, 
+.best-price-row th {
+  padding-bottom: 0.2rem;
+  height: 24px;
+}
+
+.best-price-badge {
+  display: inline-block;
+  background: var(--gold-accent);
+  color: var(--navy-dark);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.15rem 0.6rem;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.insurer-title-cell {
+  background: #f1f5f9;
+  color: var(--navy-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 8px 8px 0 0;
+  padding: 0.65rem 0.4rem;
+  border-top: 1px solid #e2e8f0;
+  border-left: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+}
+
+/* Highlighting Selected Insurer (Liberty) */
+.insurer-title-cell.best-selected {
+  background: var(--navy-primary);
+  color: #ffffff;
+  border: none;
+}
+
+.val-cell {
+  font-weight: 600;
+  color: var(--text-dark);
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.val-cell.best-selected {
+  background-color: #fafcfd;
+}
+
+/* Banner Row: Comprehensive Premium */
+.comp-premium-row .dark-banner-cell {
+  background: var(--navy-primary);
+  color: #ffffff;
+  padding: 0.6rem 0.5rem;
+}
+
+.comp-premium-row .row-label-cell {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.comp-premium-row .val-cell:last-child {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.comp-premium-row .row-title {
+  color: #ffffff;
+}
+
+.highlight-gold {
+  color: var(--gold-accent) !important;
+  font-size: 0.95rem;
+}
+
+/* Sub Header Row: Add-ons */
+.cyan-banner-cell {
+  background-color: var(--teal-light);
+  padding: 0.5rem 0.75rem !important;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.bold-teal {
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--teal-accent);
+}
+
+.sub-gst-note {
+  font-size: 0.7rem;
+  color: #5eead4;
+  color: var(--teal-accent);
+  margin-left: 0.5rem;
+  font-weight: 500;
+}
+
+/* Addon rows */
+.addon-row .row-label-cell {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+/* Banner Row: Combo Premium */
+.combo-premium-row {
+  height: 44px;
+}
+
+.combo-teal-cell {
+  background-color: var(--teal-accent);
+  color: #ffffff;
+}
+
+.combo-premium-row .row-label-cell {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.combo-premium-row .val-cell:last-child {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.white-text {
+  color: #ffffff !important;
+  font-size: 0.9rem;
+}
+
+.cyan-text {
+  color: #ccfbf1 !important;
+}
+
+/* Highlighted Combo Gold Box for Selected Insurer */
+.combo-gold-cell {
+  background-color: var(--gold-accent) !important;
+  color: var(--navy-dark) !important;
+  font-weight: 800 !important;
+  font-size: 1.05rem !important;
+}
+
+/* 4. Information Boxes Grid */
+.info-boxes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.info-box {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.yellow-info-box {
+  background-color: var(--yellow-box-bg);
+  border: 1.5px solid var(--yellow-box-border);
+  color: #78350f;
+}
+
+.green-info-box {
+  background-color: var(--green-box-bg);
+  border: 1.5px solid var(--green-box-border);
+  color: #14532d;
+  display: flex;
+  align-items: center;
+}
+
+/* 5. Call to Action Gold Banner */
+.cta-gold-banner {
+  background-color: var(--gold-accent);
+  border-radius: 12px;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--navy-dark);
+}
+
+.cta-primary-text {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+}
+
+.cta-secondary-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+  margin-top: 0.1rem;
+}
+
+.cta-button-box {
+  background-color: var(--navy-dark);
+  color: #ffffff;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.cta-btn-header {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.cta-btn-sub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold-accent);
+  margin-top: 0.15rem;
+}
+
+/* 6. Legal Disclaimer & Footer Bar */
+.disclaimer-text {
+  font-size: 0.62rem;
+  color: #64748b;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+  text-align: justify;
+}
+
+.footer-bar-navy {
+  background-color: var(--navy-primary);
+  border-radius: 6px;
+  padding: 0.5rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.footer-center {
+  color: var(--gold-accent);
+}
+
+/* Utilities */
+.dark-text {
+  color: var(--navy-dark) !important;
+}
+
+/* Media Queries for Responsive Sidebar */
+@media (max-width: 900px) {
+  .app-container {
+    flex-direction: column;
+    overflow: auto;
+  }
+  .editor-sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 50vh;
+  }
+  body {
+    overflow: auto;
+  }
+}
