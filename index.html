@@ -1050,8 +1050,10 @@
 
     /* Add-on Rows (edge-to-edge) */
     .qc-row-addon {
-      flex: 1;
-      min-height: 54px;
+      flex: 0 0 14px;
+      height: 14px;
+      min-height: 14px;
+      flex-shrink: 0 !important;
       margin: 0;
       padding: 0 10px;
       border-bottom: 1px solid #e6edf2;
@@ -1075,8 +1077,11 @@
     /* Combo Total Band (flush bottom corners) */
     .qc-row-combo {
       margin: 0;
+      margin-top: auto;
       padding: 0 10px;
-      min-height: 70px;
+      min-height: 30px;
+      height: 30px;
+      flex: 0 0 30px !important;
       background: linear-gradient(90deg, #07838a 0%, #109489 100%);
       align-items: stretch;
     }
@@ -1110,6 +1115,7 @@
 
     .qc-row-combo {
       background: #ffffff;
+      flex: 0 0 30px;
     }
 
     .qc-row-combo .qc-label-title,
@@ -1125,11 +1131,19 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .qc-row-cashback {
+      min-height: 25px;
+      height: 25px;
+      flex: 0 0 25px !important;
+    }
+
     .qc-row-payable {
       background: #ffffff;
       margin: 0;
       padding: 0 10px;
-      min-height: 55px;
+      min-height: 25px;
+      height: 25px;
+      flex: 0 0 25px !important;
       align-items: stretch;
     }
 
