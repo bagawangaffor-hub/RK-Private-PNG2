@@ -2162,7 +2162,7 @@
             </div>
             <div class="field span-2">
               <label for="brandName">Brand Wordmark</label>
-              <input type="text" id="brandName" />
+              <input type="text" id="brandName" value="RK INSURANCE" readonly />
             </div>
             <div class="field span-2">
               <label for="brandTitle">Document Headline</label>
@@ -2242,7 +2242,7 @@
             </div>
             <div class="field">
               <label for="ctaButtonPhone">CTA Button Phone</label>
-              <input type="text" id="ctaButtonPhone" />
+              <input type="text" id="ctaButtonPhone" value="Call +91 9986944747" readonly />
             </div>
           </div>
           <div class="field">
@@ -2283,7 +2283,7 @@
               <div class="qc-logo-wrap" id="qcLogoWrap"></div>
               <div class="qc-title-wrap">
                 <div class="qc-doc-title" id="qcDocTitle">CAR INSURANCE RENEWAL</div>
-                <div class="qc-quote-meta" id="qcQuoteMeta">Quote AOS-20261124-AOS001 · 24 Nov 2026</div>
+                <div class="qc-quote-meta" id="qcQuoteMeta" hidden></div>
               </div>
             </div>
 
@@ -2302,11 +2302,6 @@
                       <div class="qc-metric-label">Expires</div>
                       <div class="qc-metric-val-date" id="qcExpiryDate">19 Dec 2026</div>
                       <div class="qc-metric-sub" id="qcDaysLeft">25 days left</div>
-                    </div>
-                    <div class="qc-metric-box qc-metric-ncb">
-                      <div class="qc-metric-label">Your NCB*</div>
-                      <div class="qc-metric-val-ncb" id="qcNcbPercent">25%</div>
-                      <div class="qc-metric-sub" id="qcNcbSavings">Saves ₹4,487</div>
                     </div>
                   </div>
                 </div>
@@ -2332,7 +2327,7 @@
                 </div>
                 <div class="qc-cta-btn">
                   <div class="qc-cta-btn-title" id="qcCtaBtnTitle">Reply YES to renew</div>
-                  <div class="qc-cta-btn-phone" id="qcCtaBtnPhone">Call +91 90556 97955</div>
+                  <div class="qc-cta-btn-phone" id="qcCtaBtnPhone">Call +91 9986944747</div>
                 </div>
               </div>
 
@@ -2342,9 +2337,9 @@
 
             <!-- Footer Bar -->
             <div class="qc-footer">
-              <div class="qc-footer-left" id="qcFooterLeft">www.artofsecure.com</div>
+              <div class="qc-footer-left" id="qcFooterLeft" hidden></div>
               <div class="qc-footer-mid" id="qcFooterMid">Protect • Plan • Grow</div>
-              <div class="qc-footer-right" id="qcFooterRight">WhatsApp +91 97424 26666</div>
+              <div class="qc-footer-right" id="qcFooterRight">RK INSURANCE</div>
             </div>
           </div>
         </div>
@@ -2366,9 +2361,12 @@
       { name: "HDFC", logoPath: "HDFC Logo.jpg" }
     ];
 
+    const FIXED_BRAND_NAME = "RK INSURANCE";
+    const FIXED_CTA_PHONE = "Call +91 9986944747";
+
     const DEFAULT_STATE = {
       brand: {
-        name: "ART OF SECURE",
+        name: "RK INSURANCE",
         title: "CAR INSURANCE RENEWAL",
         quoteId: "AOS-20261124-AOS001",
         quoteDate: "24 Nov 2026",
@@ -2414,7 +2412,7 @@
         ctaHeadline: "",
         ctaSubline: "",
         ctaButtonTitle: "Reply YES to renew",
-        ctaButtonPhone: "Call +91 90556 97955",
+        ctaButtonPhone: "Call +91 9986944747",
         disclaimer: "Insurance is the subject matter of solicitation. Premiums are indicative and subject to the insurer's underwriting, vehicle inspection (if required) and final approval. Add-on benefits, limits, deductibles, number of claims and cashless garages differ by insurer and follow the policy wording. Please read the policy wording, terms, conditions and exclusions carefully before buying."
       }
     };
@@ -2613,10 +2611,10 @@
     }
 
     /* ============================================================
-       DEFAULT VECTOR LOGO SVG (EXACT ART OF SECURE TRIANGLE)
+       DEFAULT VECTOR LOGO SVG
        ============================================================ */
     function buildLogoSvgString(wordmark) {
-      const text = (wordmark || "ART OF SECURE").toUpperCase();
+      const text = FIXED_BRAND_NAME;
       const parts = text.split(/\s+/);
       let partA = text, partB = "";
       if (parts.length >= 2) {
@@ -2709,7 +2707,7 @@
         });
       };
 
-      bindText("brandName", () => state.brand.name, v => state.brand.name = v);
+      bindText("brandName", () => FIXED_BRAND_NAME, v => state.brand.name = FIXED_BRAND_NAME);
       bindText("brandTitle", () => state.brand.title, v => state.brand.title = v);
       bindText("brandQuoteId", () => state.brand.quoteId, v => state.brand.quoteId = v);
       bindText("brandQuoteDate", () => state.brand.quoteDate, v => state.brand.quoteDate = v);
@@ -2729,7 +2727,7 @@
       bindText("ctaHeadline", () => state.notes.ctaHeadline, v => state.notes.ctaHeadline = v);
       bindText("ctaSubline", () => state.notes.ctaSubline, v => state.notes.ctaSubline = v);
       bindText("ctaButtonTitle", () => state.notes.ctaButtonTitle, v => state.notes.ctaButtonTitle = v);
-      bindText("ctaButtonPhone", () => state.notes.ctaButtonPhone, v => state.notes.ctaButtonPhone = v);
+      bindText("ctaButtonPhone", () => FIXED_CTA_PHONE, v => state.notes.ctaButtonPhone = FIXED_CTA_PHONE);
       bindText("disclaimerText", () => state.notes.disclaimer, v => state.notes.disclaimer = v);
 
       // Segmented toggles
@@ -2840,7 +2838,7 @@
     }
 
     function syncAllFormFields() {
-      document.getElementById("brandName").value = state.brand.name;
+      document.getElementById("brandName").value = FIXED_BRAND_NAME;
       document.getElementById("brandTitle").value = state.brand.title;
       document.getElementById("brandQuoteId").value = state.brand.quoteId;
       document.getElementById("brandQuoteDate").value = state.brand.quoteDate;
@@ -2860,7 +2858,7 @@
       document.getElementById("ctaHeadline").value = state.notes.ctaHeadline;
       document.getElementById("ctaSubline").value = state.notes.ctaSubline;
       document.getElementById("ctaButtonTitle").value = state.notes.ctaButtonTitle;
-      document.getElementById("ctaButtonPhone").value = state.notes.ctaButtonPhone;
+      document.getElementById("ctaButtonPhone").value = FIXED_CTA_PHONE;
       document.getElementById("disclaimerText").value = state.notes.disclaimer;
 
       syncToggleButtons();
@@ -3151,7 +3149,8 @@
       }
 
       document.getElementById("qcDocTitle").textContent = state.brand.title;
-      document.getElementById("qcQuoteMeta").textContent = `Quote ${state.brand.quoteId} · ${state.brand.quoteDate}`;
+      document.getElementById("qcQuoteMeta").textContent = "";
+      document.getElementById("qcQuoteMeta").hidden = true;
 
       // Hero
       document.getElementById("qcCustomerName").textContent = state.customer.name;
@@ -3159,8 +3158,6 @@
       document.getElementById("qcRegPill").textContent = state.customer.regNumber;
       document.getElementById("qcExpiryDate").textContent = state.customer.expiryDate;
       document.getElementById("qcDaysLeft").textContent = calc.daysLeftText;
-      document.getElementById("qcNcbPercent").textContent = `${state.customer.ncbPercent}%`;
-      document.getElementById("qcNcbSavings").textContent = `Saves ${calc.ncbSavingsFormatted}`;
       document.getElementById("qcNcbNote").textContent = getEffectiveNcbNote();
 
       // Comparison Table
@@ -3255,13 +3252,14 @@
       document.getElementById("qcCtaHeadline").textContent = cta.headline;
       document.getElementById("qcCtaSubline").textContent = cta.subline;
       document.getElementById("qcCtaBtnTitle").textContent = state.notes.ctaButtonTitle;
-      document.getElementById("qcCtaBtnPhone").textContent = state.notes.ctaButtonPhone;
+      document.getElementById("qcCtaBtnPhone").textContent = FIXED_CTA_PHONE;
 
       // Disclaimer & Footer
       document.getElementById("qcDisclaimer").textContent = state.notes.disclaimer;
-      document.getElementById("qcFooterLeft").textContent = state.brand.website;
+      document.getElementById("qcFooterLeft").textContent = "";
+      document.getElementById("qcFooterLeft").hidden = true;
       document.getElementById("qcFooterMid").textContent = state.brand.tagline;
-      document.getElementById("qcFooterRight").textContent = state.brand.whatsapp;
+      document.getElementById("qcFooterRight").textContent = FIXED_BRAND_NAME;
     }
 
     /* ============================================================
@@ -3434,8 +3432,6 @@
         ctx.fillText(state.brand.title.toUpperCase(), CARD_W - 34, 50);
         ctx.font = `600 14px ${fontFamily}`;
         ctx.fillStyle = "#72829a";
-        ctx.fillText(`QUOTE ${state.brand.quoteId}  •  ${state.brand.quoteDate}`, CARD_W - 34, 78);
-
         // 3. Light premium customer/metadata strip
         const hx = 31, hy = 131, hw = CARD_W - 62, hh = 185;
         ctx.save();
@@ -3500,23 +3496,6 @@
         ctx.font = `700 14px ${fontFamily}`;
         ctx.fillStyle = "#dcaa3d";
         ctx.fillText(calc.daysLeftText, expX + 18, boxY + 67);
-
-        // NCB box
-        roundRectPath(ctx, ncbX, boxY, ncbW, boxH, 14);
-        const ncbGrad = ctx.createLinearGradient(ncbX, boxY, ncbX + ncbW, boxY + boxH);
-        ncbGrad.addColorStop(0, "#16807a");
-        ncbGrad.addColorStop(1, "#0f5f68");
-        ctx.fillStyle = ncbGrad;
-        ctx.fill();
-        ctx.font = `500 13.5px ${fontFamily}`;
-        ctx.fillStyle = "#e8ffe9";
-        ctx.fillText("Your NCB*", ncbX + 18, boxY + 14);
-        ctx.font = `800 28px ${fontFamily}`;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(`${state.customer.ncbPercent}%`, ncbX + 18, boxY + 34);
-        ctx.font = `600 14px ${fontFamily}`;
-        ctx.fillStyle = "#e8ffe9";
-        ctx.fillText(`Saves ${calc.ncbSavingsFormatted}`, ncbX + 18, boxY + 67);
 
         // Hero footnote
         ctx.font = `500 13.5px ${fontFamily}`;
@@ -3794,7 +3773,7 @@
         ctx.fillText(state.notes.ctaButtonTitle, cbtnX + cbtnW / 2, cbtnY + 23, cbtnW - 18);
         ctx.font = `700 14.5px ${fontFamily}`;
         ctx.fillStyle = "#f6c85d";
-        ctx.fillText(state.notes.ctaButtonPhone, cbtnX + cbtnW / 2, cbtnY + 45, cbtnW - 18);
+        ctx.fillText(FIXED_CTA_PHONE, cbtnX + cbtnW / 2, cbtnY + 45, cbtnW - 18);
 
         // 7. Disclaimer
         ctx.textAlign = "left";
@@ -3820,13 +3799,12 @@
         ctx.font = `700 16.5px ${fontFamily}`;
         ctx.textAlign = "left";
         ctx.fillStyle = "#ffffff";
-        ctx.fillText(state.brand.website, 34, fY + fH / 2);
         ctx.textAlign = "center";
         ctx.fillStyle = "#f4c85a";
         ctx.fillText(state.brand.tagline, CARD_W / 2, fY + fH / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = "#ffffff";
-        ctx.fillText(state.brand.whatsapp, CARD_W - 34, fY + fH / 2);
+        ctx.fillText(FIXED_BRAND_NAME, CARD_W - 34, fY + fH / 2);
 
         // Download PNG
         const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
