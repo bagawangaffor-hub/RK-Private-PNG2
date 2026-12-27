@@ -1305,20 +1305,6 @@
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="section-body">
-          <div class="field-grid" style="margin-bottom:10px;">
-            <div class="field">
-              <label>Input Mode</label>
-              <div class="seg-toggle" id="inputModeToggle">
-                <button type="button" class="seg-btn active" data-mode="base">Base + GST</button>
-                <button type="button" class="seg-btn" data-mode="inclusive">GST Incl.</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="gstRateInput">GST Rate (%)</label>
-              <input type="number" id="gstRateInput" min="0" max="50" step="0.5" />
-            </div>
-          </div>
-
           <div class="field-grid" style="margin-bottom:11px;">
             <div class="field">
               <label>Best Price Highlight</label>
@@ -1360,32 +1346,6 @@
             <div class="field">
               <label for="custReg">Registration No.</label>
               <input type="text" id="custReg" />
-            </div>
-            <div class="field">
-              <label for="custExpiry">Policy Expiry Date</label>
-              <input type="text" id="custExpiry" placeholder="19 Dec 2026" />
-            </div>
-            <div class="field">
-              <label for="custDaysLeft">
-                Days Left
-                <span class="check-inline"><input type="checkbox" id="autoDaysLeft" /> Auto</span>
-              </label>
-              <input type="text" id="custDaysLeft" />
-            </div>
-            <div class="field">
-              <label for="custNcbPct">NCB (%)</label>
-              <input type="number" id="custNcbPct" min="0" max="80" step="5" />
-            </div>
-            <div class="field">
-              <label for="custNcbSave">NCB Savings Override (₹)</label>
-              <input type="number" id="custNcbSave" placeholder="Auto-calculated" />
-            </div>
-            <div class="field span-2">
-              <label for="custNcbNote">
-                NCB Footnote
-                <span class="check-inline"><input type="checkbox" id="autoNcbNote" /> Auto sync %</span>
-              </label>
-              <textarea id="custNcbNote" rows="2"></textarea>
             </div>
           </div>
         </div>
@@ -1642,13 +1602,7 @@
         { key: "engineProtect", label: "Engine Protect", subtitle: "Water entry or oil leakage damage", enabled: true },
         { key: "rsa", label: "RSA", subtitle: "Towing, flat tyre, battery, fuel", enabled: true }
       ],
-      insurers: [
-        { name: "ICICI\nLombard", idv: 1100000, comp: 14175, zeroDep: 5400, consumables: 1150, engineProtect: 1650, rsa: 199 },
-        { name: "Liberty",        idv: 1085000, comp: 13462, zeroDep: 5250, consumables: 1100, engineProtect: 1590, rsa: 249 },
-        { name: "TATA AIG",       idv: 1110000, comp: 14550, zeroDep: 5650, consumables: 1200, engineProtect: 1720, rsa: 199 },
-        { name: "Bajaj\nGeneral", idv: 1095000, comp: 13725, zeroDep: 5300, consumables: 1050, engineProtect: 1600, rsa: 175 },
-        { name: "HDFC ERGO",      idv: 1090000, comp: 13987, zeroDep: 5500, consumables: 1180, engineProtect: 1680, rsa: 225 }
-      ],
+      insurers: [],
       notes: {
         leftBold: "Own damage renewal only.",
         leftText: "Third-party and PA are not included. Your 3-year third-party cover (valid till 19 Dec 2027) must be active.",
@@ -1663,13 +1617,13 @@
       }
     };
 
-    const STORAGE_KEY = "aos_car_quote_v1";
+    const STORAGE_KEY = "aos_telecaller_quote_v2";
     const CARD_W = 853;
     const CARD_H = 1280;
 
     let state = loadState();
     let calc = calculateLocal(state);
-    let activeInsurerIndex = 1; // Liberty selected initially
+    let activeInsurerIndex = 0;
     let zoomMode = "fit"; // "fit" | 0.75 | 1
     let pythonApiAvailable = false;
     let apiDebounce = null;
@@ -1740,39 +1694,24 @@
     }
 
     function calculateLocal(payload) {
-      const gstRate = Math.max(0, Number(payload.pricing.gstRate) || 0);
-      const mult = 1 + gstRate / 100;
-      const inputMode = payload.pricing.inputMode || "base";
+      const gstRate = 18;
       const enabledAddons = payload.addons.filter(a => a.enabled);
-
       const insurers = payload.insurers.map(ins => {
-        const rawComp = Number(ins.comp) || 0;
-        const compIncl = inputMode === "inclusive" ? roundHalfUp(rawComp) : roundHalfUp(rawComp * mult);
-        const compBase = inputMode === "inclusive" ? roundHalfUp(mult > 0 ? rawComp / mult : rawComp) : roundHalfUp(rawComp);
-        const compGst = compIncl - compBase;
-
-        const addonsMap = {};
-        let addBase = 0, addGst = 0, addIncl = 0;
-        for (const a of payload.addons) {
-          const raw = Number(ins[a.key]) || 0;
-          const incl = inputMode === "inclusive" ? roundHalfUp(raw) : roundHalfUp(raw * mult);
-          const base = inputMode === "inclusive" ? roundHalfUp(mult > 0 ? raw / mult : raw) : roundHalfUp(raw);
-          const gst = incl - base;
-          addonsMap[a.key] = { base, gst, incl };
-          if (a.enabled) {
-            addBase += base;
-            addGst += gst;
-            addIncl += incl;
-          }
-        }
+        const premium = roundHalfUp(Number(ins.premium) || 0);
+        const cashbackPercent = Math.max(0, Number(ins.cashbackPercent) || 0);
+        const baseBeforeCashback = premium > 0 ? roundHalfUp((premium / 118) * 100) : 0;
+        const cashback = roundHalfUp(baseBeforeCashback * (cashbackPercent / 100));
+        const payable = roundHalfUp(premium - cashback);
         return {
           name: ins.name || "",
           singleLineName: String(ins.name || "").replace(/\s+/g, " ").trim(),
           idv: roundHalfUp(Number(ins.idv) || 0),
           idvFormatted: formatINR(Number(ins.idv) || 0),
-          comp: { base: compBase, gst: compGst, incl: compIncl },
-          addons: addonsMap,
-          combo: { base: compBase + addBase, gst: compGst + addGst, incl: compIncl + addIncl }
+          premium,
+          cashbackPercent,
+          baseBeforeCashback,
+          cashback,
+          payable
         };
       });
 
@@ -1783,8 +1722,8 @@
         } else {
           let minVal = Infinity;
           insurers.forEach((ins, i) => {
-            if (ins.combo.incl < minVal) {
-              minVal = ins.combo.incl;
+            if (ins.payable < minVal) {
+              minVal = ins.payable;
               bestIndex = i;
             }
           });
@@ -1806,19 +1745,11 @@
         }
       }
 
-      const ncbPct = Math.max(0, Math.min(90, Number(payload.customer.ncbPercent) || 0));
-      const override = String(payload.customer.ncbSavingsOverride ?? "").trim();
-      let ncbSavings = 0;
-      if (override !== "") {
-        ncbSavings = roundHalfUp(Number(override) || 0);
-      } else if (insurers.length && ncbPct > 0) {
-        const bestCompBase = insurers[bestIndex].comp.base;
-        ncbSavings = roundHalfUp(bestCompBase * (ncbPct / (100 - ncbPct)));
-      }
+      let ncbSavings = roundHalfUp(Number(payload.customer.ncbSavingsOverride) || 0);
 
       return {
         gstRate,
-        inputMode,
+        inputMode: "inclusive",
         enabledAddonCount: enabledAddons.length,
         bestIndex,
         daysLeftText,
@@ -1830,19 +1761,8 @@
     }
 
     async function probePythonApi() {
-      if (location.protocol === "file:" || location.protocol === "about:") return;
-      try {
-        const res = await fetch("/api/health", { cache: "no-store" });
-        if (res.ok) {
-          const info = await res.json();
-          pythonApiAvailable = true;
-          const badge = document.getElementById("engineBadge");
-          badge.classList.add("python");
-          document.getElementById("engineText").textContent = `Python ${info.python || ""} API`.trim();
-        }
-      } catch {
-        pythonApiAvailable = false;
-      }
+      pythonApiAvailable = false;
+      document.getElementById("engineText").textContent = "Local Engine";
     }
 
     function triggerRecalc() {
@@ -1978,15 +1898,6 @@
       bindText("custName", () => state.customer.name, v => state.customer.name = v);
       bindText("custVehicle", () => state.customer.vehicle, v => state.customer.vehicle = v);
       bindText("custReg", () => state.customer.regNumber, v => state.customer.regNumber = v.toUpperCase());
-      bindText("custExpiry", () => state.customer.expiryDate, v => state.customer.expiryDate = v);
-      bindText("custDaysLeft", () => state.customer.daysLeftText, v => state.customer.daysLeftText = v);
-      bindCheck("autoDaysLeft", () => state.customer.autoDaysLeft, v => state.customer.autoDaysLeft = v);
-      bindText("custNcbPct", () => state.customer.ncbPercent, v => state.customer.ncbPercent = Number(v) || 0);
-      bindText("custNcbSave", () => state.customer.ncbSavingsOverride, v => state.customer.ncbSavingsOverride = v);
-      bindText("custNcbNote", () => state.customer.ncbNote, v => state.customer.ncbNote = v);
-      bindCheck("autoNcbNote", () => state.customer.autoNcbNote, v => state.customer.autoNcbNote = v);
-
-      bindText("gstRateInput", () => state.pricing.gstRate, v => state.pricing.gstRate = Math.max(0, Number(v) || 0));
 
       bindText("leftBold", () => state.notes.leftBold, v => state.notes.leftBold = v);
       bindText("leftText", () => state.notes.leftText, v => state.notes.leftText = v);
@@ -2066,7 +1977,7 @@
       // Top bar buttons
       document.getElementById("resetBtn").addEventListener("click", () => {
         state = clone(DEFAULT_STATE);
-        activeInsurerIndex = 1;
+        activeInsurerIndex = 0;
         syncAllFormFields();
         refreshLogoImages();
         triggerRecalc();
@@ -2101,8 +2012,6 @@
     }
 
     function syncDependentDisabled() {
-      document.getElementById("custDaysLeft").disabled = !!state.customer.autoDaysLeft;
-      document.getElementById("custNcbNote").disabled = !!state.customer.autoNcbNote;
       document.getElementById("ctaHeadline").disabled = !!state.notes.autoCtaText;
       document.getElementById("ctaSubline").disabled = !!state.notes.autoCtaText;
       document.getElementById("manualBestSelect").disabled = state.pricing.bestMode !== "manual";
@@ -2120,15 +2029,6 @@
       document.getElementById("custName").value = state.customer.name;
       document.getElementById("custVehicle").value = state.customer.vehicle;
       document.getElementById("custReg").value = state.customer.regNumber;
-      document.getElementById("custExpiry").value = state.customer.expiryDate;
-      document.getElementById("custDaysLeft").value = state.customer.daysLeftText;
-      document.getElementById("autoDaysLeft").checked = !!state.customer.autoDaysLeft;
-      document.getElementById("custNcbPct").value = state.customer.ncbPercent;
-      document.getElementById("custNcbSave").value = state.customer.ncbSavingsOverride;
-      document.getElementById("custNcbNote").value = state.customer.ncbNote;
-      document.getElementById("autoNcbNote").checked = !!state.customer.autoNcbNote;
-
-      document.getElementById("gstRateInput").value = state.pricing.gstRate;
 
       document.getElementById("leftBold").value = state.notes.leftBold;
       document.getElementById("leftText").value = state.notes.leftText;
@@ -2171,18 +2071,15 @@
         addBtn.textContent = "+ Add";
         addBtn.addEventListener("click", () => {
           state.insurers.push({
-            name: "New\nInsurer",
-            idv: 1090000,
-            comp: 14000,
-            zeroDep: 5300,
-            consumables: 1100,
-            engineProtect: 1600,
-            rsa: 200
+            name: "New Company",
+            idv: 0,
+            premium: 0,
+            cashbackPercent: 0
           });
           activeInsurerIndex = state.insurers.length - 1;
           renderInsurerTabs();
-          renderInsurerEditor();
           triggerRecalc();
+          renderInsurerEditor();
         });
         wrap.appendChild(addBtn);
       }
@@ -2208,23 +2105,12 @@
       const container = document.getElementById("insurerEditorForm");
       const ins = state.insurers[activeInsurerIndex];
       const ci = calc.insurers[activeInsurerIndex];
-      if (!ins || !ci) return;
+      if (!ins || !ci) {
+        container.innerHTML = `<div class="insurer-summary-box"><div><div class="sum-label">No company added</div><div class="sum-detail">Use + Add to create a company.</div></div></div>`;
+        return;
+      }
 
-      const gstRate = state.pricing.gstRate;
-      const isIncl = state.pricing.inputMode === "inclusive";
-      const pillText = (obj) => isIncl ? `Base ${formatINR(obj.base)}` : `+${gstRate}% = ${formatINR(obj.incl)}`;
-
-      const addonInputsHtml = state.addons.map(a => `
-        <div class="field">
-          <label for="ins_${a.key}">
-            <span>${escapeHtml(a.label)}${a.enabled ? "" : " (off)"}</span>
-            <span class="gst-pill" data-pill="${a.key}">${pillText(ci.addons[a.key])}</span>
-          </label>
-          <input type="number" id="ins_${a.key}" data-key="${a.key}" value="${ins[a.key]}" step="1" />
-        </div>
-      `).join("");
-
-      const removeBtnHtml = state.insurers.length > 2
+      const removeBtnHtml = state.insurers.length > 0
         ? `<button type="button" class="btn btn-secondary btn-sm" id="removeInsBtn" style="color:var(--danger);border-color:#f3c6c6;">Remove</button>`
         : "";
 
@@ -2242,20 +2128,20 @@
             <input type="number" id="ins_idv" value="${ins.idv}" step="5000" />
           </div>
           <div class="field span-2">
-            <label for="ins_comp">
-              <span>Comprehensive Policy ${isIncl ? "(GST incl.)" : "(ex-GST base)"}</span>
-              <span class="gst-pill" data-pill="comp">${pillText(ci.comp)}</span>
-            </label>
-            <input type="number" id="ins_comp" data-key="comp" value="${ins.comp}" step="1" />
+            <label for="ins_premium">Premium (₹)</label>
+            <input type="number" id="ins_premium" value="${ins.premium || 0}" step="1" />
           </div>
-          ${addonInputsHtml}
+          <div class="field span-2">
+            <label for="ins_cashbackPercent">Cashback (%)</label>
+            <input type="number" id="ins_cashbackPercent" value="${ins.cashbackPercent || 0}" min="0" step="0.01" />
+          </div>
         </div>
         <div class="insurer-summary-box">
           <div>
-            <div class="sum-label">Combo Total (${escapeHtml(ci.singleLineName)})</div>
-            <div class="sum-detail" id="activeSumDetail">Base ${formatINR(ci.combo.base)} + GST ${formatINR(ci.combo.gst)}</div>
+            <div class="sum-label">Total Cashback (${escapeHtml(ci.singleLineName)})</div>
+            <div class="sum-detail" id="activeSumDetail">${ci.cashbackPercent}% of pre-GST base</div>
           </div>
-          <div class="sum-total" id="activeSumTotal">${formatINR(ci.combo.incl)}</div>
+          <div class="sum-total" id="activeSumTotal">${formatINR(ci.cashback)}</div>
         </div>
       `;
 
@@ -2267,13 +2153,13 @@
         ins.idv = Number(e.target.value) || 0;
         triggerRecalc();
       });
-      ["comp", ...state.addons.map(a => a.key)].forEach(key => {
-        const el = document.getElementById(`ins_${key}`);
-        if (!el) return;
-        el.addEventListener("input", e => {
-          ins[key] = Number(e.target.value) || 0;
-          triggerRecalc();
-        });
+      document.getElementById("ins_premium").addEventListener("input", e => {
+        ins.premium = Number(e.target.value) || 0;
+        triggerRecalc();
+      });
+      document.getElementById("ins_cashbackPercent").addEventListener("input", e => {
+        ins.cashbackPercent = Number(e.target.value) || 0;
+        triggerRecalc();
       });
 
       const rm = document.getElementById("removeInsBtn");
@@ -2282,29 +2168,20 @@
           state.insurers.splice(activeInsurerIndex, 1);
           activeInsurerIndex = Math.max(0, activeInsurerIndex - 1);
           renderInsurerTabs();
-          renderInsurerEditor();
           triggerRecalc();
+          renderInsurerEditor();
         });
       }
     }
 
     function renderDynamicEditorBadges() {
       const ci = calc.insurers[activeInsurerIndex];
-      const isIncl = state.pricing.inputMode === "inclusive";
-      const gstRate = state.pricing.gstRate;
-      const pillText = (obj) => isIncl ? `Base ${formatINR(obj.base)}` : `+${gstRate}% = ${formatINR(obj.incl)}`;
 
       if (ci) {
-        const compPill = document.querySelector(`[data-pill="comp"]`);
-        if (compPill) compPill.textContent = pillText(ci.comp);
-        state.addons.forEach(a => {
-          const el = document.querySelector(`[data-pill="${a.key}"]`);
-          if (el && ci.addons[a.key]) el.textContent = pillText(ci.addons[a.key]);
-        });
         const det = document.getElementById("activeSumDetail");
         const tot = document.getElementById("activeSumTotal");
-        if (det) det.textContent = `Base ${formatINR(ci.combo.base)} + GST ${formatINR(ci.combo.gst)}`;
-        if (tot) tot.textContent = formatINR(ci.combo.incl);
+        if (det) det.textContent = `${ci.cashbackPercent}% of pre-GST base`;
+        if (tot) tot.textContent = formatINR(ci.cashback);
       }
 
       // Sync tabs best star and labels
@@ -2322,39 +2199,30 @@
       const strip = document.getElementById("winnerGstStrip");
       if (win) {
         strip.innerHTML = `
-          <div class="gst-stat"><div class="gst-stat-k">Best Base</div><div class="gst-stat-v">${formatINR(win.combo.base)}</div></div>
-          <div class="gst-stat"><div class="gst-stat-k">${gstRate}% GST</div><div class="gst-stat-v">${formatINR(win.combo.gst)}</div></div>
-          <div class="gst-stat"><div class="gst-stat-k">Best Combo</div><div class="gst-stat-v" style="color:var(--teal);">${formatINR(win.combo.incl)}</div></div>
+          <div class="gst-stat"><div class="gst-stat-k">Total Premium</div><div class="gst-stat-v">${formatINR(win.premium)}</div></div>
+          <div class="gst-stat"><div class="gst-stat-k">Cashback</div><div class="gst-stat-v">${formatINR(win.cashback)}</div></div>
+          <div class="gst-stat"><div class="gst-stat-k">Payable Amount</div><div class="gst-stat-v" style="color:var(--teal);">${formatINR(win.payable)}</div></div>
         `;
       }
 
-      // Reflect auto values in disabled fields so user sees live values
-      if (state.customer.autoDaysLeft) {
-        document.getElementById("custDaysLeft").value = calc.daysLeftText;
-      }
-      if (state.customer.autoNcbNote) {
-        document.getElementById("custNcbNote").value = getEffectiveNcbNote();
-      }
       if (state.notes.autoCtaText && win) {
-        document.getElementById("ctaHeadline").value = `${win.singleLineName}: ${formatINR(win.combo.incl)} with all add-ons`;
-        document.getElementById("ctaSubline").value = `or ${formatINR(win.comp.incl)} for the comprehensive policy alone`;
+        document.getElementById("ctaHeadline").value = `${win.singleLineName}: ${formatINR(win.payable)} payable`;
+        document.getElementById("ctaSubline").value = `Cashback ${formatINR(win.cashback)}`;
       }
     }
 
     function renderAddonsConfig() {
       const body = document.getElementById("addonsConfigBody");
-      body.innerHTML = state.addons.map((a, i) => `
+      body.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" id="addAddonBtn">+ Add add-on</button>` + state.addons.map((a, i) => `
         <div class="addon-cfg-row">
           <div class="addon-cfg-head">
             <input type="checkbox" id="addonEn_${i}" ${a.enabled ? "checked" : ""} />
-            <span>Include Row ${i + 1}</span>
+            <span>Include in checklist</span>
+            <button type="button" class="btn btn-secondary btn-sm remove-addon" data-addon-index="${i}">Remove</button>
           </div>
           <div class="field-grid">
             <div class="field" style="margin-bottom:0;">
               <input type="text" id="addonLbl_${i}" value="${escapeHtml(a.label)}" placeholder="Add-on name" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <input type="text" id="addonSub_${i}" value="${escapeHtml(a.subtitle)}" placeholder="Short subtitle" />
             </div>
           </div>
         </div>
@@ -2370,8 +2238,21 @@
           a.label = e.target.value;
           triggerRecalc();
         });
-        document.getElementById(`addonSub_${i}`).addEventListener("input", e => {
-          a.subtitle = e.target.value;
+      });
+      document.getElementById("addAddonBtn").addEventListener("click", () => {
+        state.addons.push({
+          key: `addon${Date.now()}`,
+          label: "New add-on",
+          subtitle: "",
+          enabled: true
+        });
+        renderAddonsConfig();
+        triggerRecalc();
+      });
+      body.querySelectorAll(".remove-addon").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.addons.splice(Number(btn.dataset.addonIndex), 1);
+          renderAddonsConfig();
           triggerRecalc();
         });
       });
@@ -2388,11 +2269,9 @@
     function getEffectiveCta() {
       const win = calc.insurers[calc.bestIndex];
       if (state.notes.autoCtaText && win) {
-        const enabledCount = calc.enabledAddonCount;
-        const suffix = enabledCount > 0 ? "with all add-ons" : "comprehensive policy";
         return {
-          headline: `${win.singleLineName}: ${formatINR(win.combo.incl)} ${suffix}`,
-          subline: `or ${formatINR(win.comp.incl)} for the comprehensive policy alone`
+          headline: `${win.singleLineName}: ${formatINR(win.payable)} payable`,
+          subline: `Cashback ${formatINR(win.cashback)}`
         };
       }
       return {
@@ -2437,10 +2316,8 @@
       // Comparison Table
       const table = document.getElementById("qcGridTable");
       const n = calc.insurers.length;
-      const colTemplate = `27% repeat(${n}, 1fr)`;
+      const colTemplate = n > 0 ? `27% repeat(${n}, 1fr)` : "27%";
       const bestIdx = calc.bestIndex;
-      const gstRate = calc.gstRate;
-      const ncbPct = state.customer.ncbPercent;
       const enabledAddons = state.addons.filter(a => a.enabled);
 
       // Build rows
@@ -2466,41 +2343,41 @@
       });
       html += `</div>`;
 
-      // Comprehensive row
-      html += `<div class="qc-row qc-row-comp" style="grid-template-columns:${colTemplate}; align-items:stretch;">`;
-      html += `<div class="qc-row-label"><div class="qc-label-title">Comprehensive policy<br/>premium</div><div class="qc-label-sub">After ${ncbPct}% NCB*, incl. ${gstRate}% GST</div></div>`;
-      calc.insurers.forEach((ins, idx) => {
-        html += `<div class="qc-cell-num${idx === bestIdx ? " best" : ""}">${formatINR(ins.comp.incl)}</div>`;
-      });
-      html += `</div>`;
-
       // Add-ons section header
       if (enabledAddons.length > 0) {
         html += `<div class="qc-row qc-row-addons-hdr" style="grid-template-columns:${colTemplate}; position:relative;">`;
-        html += `<div class="qc-addons-hdr-inner"><span class="qc-addons-title">Add-ons you can pick</span><span class="qc-addons-sub">${gstRate === 0 ? "excluding GST" : "prices include GST"}</span></div>`;
+        html += `<div class="qc-addons-hdr-inner"><span class="qc-addons-title">Add-ons checklist</span><span class="qc-addons-sub">Select as required</span></div>`;
         html += `</div>`;
 
         enabledAddons.forEach(addon => {
           html += `<div class="qc-row qc-row-addon" style="grid-template-columns:${colTemplate};">`;
-          html += `<div class="qc-row-label"><div class="qc-label-title">${escapeHtml(addon.label)}</div><div class="qc-label-sub">${escapeHtml(addon.subtitle)}</div></div>`;
+          html += `<div class="qc-row-label"><div class="qc-label-title">${escapeHtml(addon.label)}</div></div>`;
           calc.insurers.forEach((ins, idx) => {
-            html += `<div class="qc-cell-num${idx === bestIdx ? " qc-best-bg" : ""}">${formatINR(ins.addons[addon.key].incl)}</div>`;
+            html += `<div class="qc-cell-num${idx === bestIdx ? " qc-best-bg" : ""}">✓</div>`;
           });
           html += `</div>`;
         });
       }
 
-      // Combo row
-      const comboSub = enabledAddons.length === 0
-        ? "Comprehensive policy only"
-        : enabledAddons.length === 1
-          ? "Comprehensive + 1 add-on"
-          : `Comprehensive + all ${enabledAddons.length} add-ons`;
-
+      // Premium and payable rows
       html += `<div class="qc-row qc-row-combo" style="grid-template-columns:${colTemplate};">`;
-      html += `<div class="qc-row-label"><div class="qc-label-title">Combo premium</div><div class="qc-label-sub">${comboSub}</div></div>`;
+      html += `<div class="qc-row-label"><div class="qc-label-title">Total premium</div></div>`;
       calc.insurers.forEach((ins, idx) => {
-        html += `<div class="qc-cell-num${idx === bestIdx ? " best" : ""}">${formatINR(ins.combo.incl)}</div>`;
+        html += `<div class="qc-cell-num${idx === bestIdx ? " best" : ""}">${formatINR(ins.premium)}</div>`;
+      });
+      html += `</div>`;
+
+      html += `<div class="qc-row" style="grid-template-columns:${colTemplate};">`;
+      html += `<div class="qc-row-label"><div class="qc-label-title">Total Cashback</div><div class="qc-label-sub">Cashback % entered manually</div></div>`;
+      calc.insurers.forEach((ins, idx) => {
+        html += `<div class="qc-cell-num${idx === bestIdx ? " qc-best-bg" : ""}">${formatINR(ins.cashback)} (${ins.cashbackPercent}%)</div>`;
+      });
+      html += `</div>`;
+
+      html += `<div class="qc-row" style="grid-template-columns:${colTemplate};">`;
+      html += `<div class="qc-row-label"><div class="qc-label-title">Payable Amount</div></div>`;
+      calc.insurers.forEach((ins, idx) => {
+        html += `<div class="qc-cell-num${idx === bestIdx ? " best" : ""}">${formatINR(ins.payable)}</div>`;
       });
       html += `</div>`;
 
@@ -2809,10 +2686,11 @@
         // Vertical row coordinates inside table card
         const hdrTop = ty + 28, hdrH = 54;
         const idvY = hdrTop + hdrH + 10, idvH = 60;
-        const compY = idvY + idvH, compH = 82;
-        const addHdrY = compY + compH, addHdrH = enabledAddons.length ? 44 : 0;
-        const comboH = 78;
-        const comboY = ty + th - comboH;
+        const addHdrY = idvY + idvH, addHdrH = enabledAddons.length ? 44 : 0;
+        const comboH = 78, smallRowH = 55;
+        const payableY = ty + th - smallRowH;
+        const cashbackY = payableY - smallRowH;
+        const comboY = cashbackY - comboH;
         const availAddonsH = comboY - (addHdrY + addHdrH);
         const addonRowH = enabledAddons.length ? availAddonsH / enabledAddons.length : 0;
 
@@ -2874,28 +2752,6 @@
           ctx.fillText(ins.idvFormatted, colX(i) + colW / 2, idvY + idvH / 2 + 0.5, colW - 8);
         });
 
-        // Comprehensive band (edge-to-edge)
-        ctx.fillStyle = "#0a2f5c";
-        ctx.fillRect(innerX, compY, innerW, compH);
-        ctx.fillStyle = "rgba(255,255,255,0.045)";
-        ctx.fillRect(colX(bestIdx), compY, colW, compH);
-
-        ctx.textAlign = "left";
-        ctx.font = `800 17.2px ${fontFamily}`;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText("Comprehensive policy", labelX, compY + 22);
-        ctx.fillText("premium", labelX, compY + 43);
-        ctx.font = `500 12.2px ${fontFamily}`;
-        ctx.fillStyle = "#c8d9eb";
-        ctx.fillText(`After ${state.customer.ncbPercent}% NCB*, incl. ${calc.gstRate}% GST`, labelX, compY + 64);
-
-        ctx.textAlign = "center";
-        ctx.font = `800 20px ${fontFamily}`;
-        calc.insurers.forEach((ins, i) => {
-          ctx.fillStyle = i === bestIdx ? "#f5b822" : "#ffffff";
-          ctx.fillText(formatINR(ins.comp.incl), colX(i) + colW / 2, compY + compH / 2 + 0.5, colW - 8);
-        });
-
         // Add-ons Header (edge-to-edge)
         if (enabledAddons.length > 0) {
           ctx.fillStyle = "#e4f4f4";
@@ -2903,12 +2759,12 @@
           ctx.textAlign = "left";
           ctx.font = `800 17.5px ${fontFamily}`;
           ctx.fillStyle = "#0b7d84";
-          const hdrTxt = "Add-ons you can pick";
+          const hdrTxt = "Add-ons checklist";
           ctx.fillText(hdrTxt, labelX, addHdrY + addHdrH / 2 + 0.5);
           const hdrW = ctx.measureText(hdrTxt).width;
           ctx.font = `500 15px ${fontFamily}`;
           ctx.fillStyle = "#1c858b";
-          ctx.fillText(calc.gstRate === 0 ? "excluding GST" : "prices include GST", labelX + 10 + hdrW, addHdrY + addHdrH / 2 + 0.5);
+          ctx.fillText("select as required", labelX + 10 + hdrW, addHdrY + addHdrH / 2 + 0.5);
 
           // Best column tint across all add-on rows
           ctx.fillStyle = "#edf6f8";
@@ -2926,18 +2782,11 @@
             ctx.fillStyle = "#0b2447";
             ctx.fillText(addon.label, labelX, ry + addonRowH / 2 - 11, labelW - 22);
 
-            ctx.font = `500 12.2px ${fontFamily}`;
-            ctx.fillStyle = "#6b7d93";
-            const subLines = wrapLines(ctx, addon.subtitle, labelW - 26).slice(0, 2);
-            subLines.forEach((sl, si) => {
-              ctx.fillText(sl, labelX, ry + addonRowH / 2 + 9 + si * 14);
-            });
-
             ctx.textAlign = "center";
             ctx.font = `500 18px ${fontFamily}`;
             ctx.fillStyle = "#1a2d45";
             calc.insurers.forEach((ins, i) => {
-              ctx.fillText(formatINR(ins.addons[addon.key].incl), colX(i) + colW / 2, ry + addonRowH / 2 + 0.5, colW - 8);
+              ctx.fillText("✓", colX(i) + colW / 2, ry + addonRowH / 2 + 0.5, colW - 8);
             });
           });
         }
@@ -2956,25 +2805,44 @@
         ctx.fillRect(colX(bestIdx), comboY, colW, comboH);
         ctx.restore();
 
-        const comboSub = enabledAddons.length === 0
-          ? "Comprehensive policy only"
-          : enabledAddons.length === 1
-            ? "Comprehensive + 1 add-on"
-            : `Comprehensive + all ${enabledAddons.length} add-ons`;
-
         ctx.textAlign = "left";
         ctx.font = `800 18px ${fontFamily}`;
         ctx.fillStyle = "#ffffff";
-        ctx.fillText("Combo premium", labelX, comboY + comboH / 2 - 10);
-        ctx.font = `500 12.2px ${fontFamily}`;
-        ctx.fillStyle = "#daf5f3";
-        ctx.fillText(comboSub, labelX, comboY + comboH / 2 + 12);
+        ctx.fillText("Total premium", labelX, comboY + comboH / 2);
 
         ctx.textAlign = "center";
         ctx.font = `800 21px ${fontFamily}`;
         calc.insurers.forEach((ins, i) => {
           ctx.fillStyle = i === bestIdx ? "#061d3f" : "#ffffff";
-          ctx.fillText(formatINR(ins.combo.incl), colX(i) + colW / 2, comboY + comboH / 2 + 0.5, colW - 8);
+          ctx.fillText(formatINR(ins.premium), colX(i) + colW / 2, comboY + comboH / 2 + 0.5, colW - 8);
+        });
+
+        ctx.fillStyle = "#eef5f7";
+        ctx.fillRect(innerX, cashbackY, innerW, smallRowH);
+        ctx.fillStyle = "#f5b720";
+        ctx.fillRect(colX(bestIdx), cashbackY, colW, smallRowH);
+        ctx.textAlign = "left";
+        ctx.font = `800 17px ${fontFamily}`;
+        ctx.fillStyle = "#0b2447";
+        ctx.fillText("Total Cashback", labelX, cashbackY + smallRowH / 2);
+        ctx.textAlign = "center";
+        calc.insurers.forEach((ins, i) => {
+          ctx.fillStyle = i === bestIdx ? "#061d3f" : "#0b2447";
+          ctx.fillText(`${formatINR(ins.cashback)} (${ins.cashbackPercent}%)`, colX(i) + colW / 2, cashbackY + smallRowH / 2 + 0.5, colW - 8);
+        });
+
+        ctx.fillStyle = "#07838a";
+        ctx.fillRect(innerX, payableY, innerW, smallRowH);
+        ctx.fillStyle = "#f5b720";
+        ctx.fillRect(colX(bestIdx), payableY, colW, smallRowH);
+        ctx.textAlign = "left";
+        ctx.font = `800 17px ${fontFamily}`;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("Payable Amount", labelX, payableY + smallRowH / 2);
+        ctx.textAlign = "center";
+        calc.insurers.forEach((ins, i) => {
+          ctx.fillStyle = i === bestIdx ? "#061d3f" : "#ffffff";
+          ctx.fillText(formatINR(ins.payable), colX(i) + colW / 2, payableY + smallRowH / 2 + 0.5, colW - 8);
         });
 
         // 5. Two Callouts
