@@ -904,7 +904,7 @@
 
     .qc-ins-pill {
       width: 100%;
-      height: 54px;
+      height: 64px;
       border-radius: 13px;
       background: #eff5fb;
       color: #08244a;
@@ -1092,8 +1092,17 @@
     }
 
     .qc-row-combo .qc-cell-num.best {
-      background: #f5b720;
-      color: #061d3f;
+      background: transparent;
+      color: #ffffff;
+    }
+
+    .qc-row-combo {
+      background: #ffffff;
+    }
+
+    .qc-row-combo .qc-label-title,
+    .qc-row-combo .qc-cell-num {
+      color: #0b2447;
     }
 
     .qc-row-cashback .qc-cell-num {
@@ -2404,7 +2413,7 @@
       calc.insurers.forEach((ins, idx) => {
         const isBest = idx === bestIdx;
         const logo = ins.logoPath
-          ? `<img src="${encodeURI(ins.logoPath)}" alt="${escapeHtml(ins.name)} logo" style="width:52px;height:42px;object-fit:contain;" />`
+            ? `<img src="${encodeURI(ins.logoPath)}" alt="${escapeHtml(ins.name)} logo" style="width:72px;height:58px;object-fit:contain;" />`
           : "";
         html += `<div class="qc-col-header-cell">
           ${isBest ? `<div class="qc-best-badge">Best price</div>` : ""}
@@ -2814,11 +2823,11 @@
           ctx.textBaseline = "middle";
           const companyLogo = companyLogoImages[i];
           if (companyLogo) {
-            const logoMaxW = 34, logoMaxH = 28;
+            const logoMaxW = 58, logoMaxH = 44;
             const logoRatio = Math.min(logoMaxW / companyLogo.width, logoMaxH / companyLogo.height);
             const logoW = companyLogo.width * logoRatio;
             const logoH = companyLogo.height * logoRatio;
-            ctx.drawImage(companyLogo, colX(i) + (colW - logoW) / 2, hdrTop + 3, logoW, logoH);
+            ctx.drawImage(companyLogo, colX(i) + (colW - logoW) / 2, hdrTop + (hdrH - logoH) / 2, logoW, logoH);
           }
         });
 
@@ -2900,23 +2909,20 @@
         ctx.save();
         roundRectPath(ctx, innerX, comboY, innerW, comboH, { tl: 0, tr: 0, bl: 22, br: 22 });
         ctx.clip();
-        const cGrad = ctx.createLinearGradient(innerX, comboY, innerX + innerW, comboY);
-        cGrad.addColorStop(0, "#07838a");
-        cGrad.addColorStop(1, "#109489");
-        ctx.fillStyle = cGrad;
+        ctx.fillStyle = "#ffffff";
         ctx.fillRect(innerX, comboY, innerW, comboH);
 
         ctx.restore();
 
         ctx.textAlign = "left";
         ctx.font = `800 18px ${fontFamily}`;
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#0b2447";
         ctx.fillText("Total premium", labelX, comboY + comboH / 2);
 
         ctx.textAlign = "center";
         ctx.font = `800 21px ${fontFamily}`;
         calc.insurers.forEach((ins, i) => {
-          ctx.fillStyle = "#ffffff";
+          ctx.fillStyle = "#0b2447";
           ctx.fillText(formatINR(ins.premium), colX(i) + colW / 2, comboY + comboH / 2 + 0.5, colW - 8);
         });
 
@@ -2928,8 +2934,8 @@
         ctx.fillText("Total Cashback", labelX, cashbackY + smallRowH / 2);
         ctx.textAlign = "center";
         calc.insurers.forEach((ins, i) => {
-          ctx.fillStyle = i === bestIdx ? "#061d3f" : "#0b2447";
-          ctx.fillText(`${formatINR(ins.cashback)} (${ins.cashbackPercent}%)`, colX(i) + colW / 2, cashbackY + smallRowH / 2 + 0.5, colW - 8);
+          ctx.fillStyle = "#0b2447";
+          ctx.fillText(formatINR(ins.cashback), colX(i) + colW / 2, cashbackY + smallRowH / 2 + 0.5, colW - 8);
         });
 
         ctx.fillStyle = "#ffffff";
