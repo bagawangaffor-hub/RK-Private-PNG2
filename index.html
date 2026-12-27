@@ -2434,7 +2434,7 @@
       html += `</div>`;
 
       html += `<div class="qc-row" style="grid-template-columns:${colTemplate};">`;
-      html += `<div class="qc-row-label"><div class="qc-label-title">Total Cashback</div><div class="qc-label-sub">Cashback % entered manually</div></div>`;
+      html += `<div class="qc-row-label"><div class="qc-label-title">Total Cashback</div></div>`;
       calc.insurers.forEach((ins, idx) => {
         html += `<div class="qc-cell-num">${formatINR(ins.cashback)} (${ins.cashbackPercent}%)</div>`;
       });
