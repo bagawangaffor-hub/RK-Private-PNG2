@@ -2935,40 +2935,46 @@
         const ctx = canvas.getContext("2d");
         ctx.scale(scale, scale);
 
-        // Background
-        ctx.fillStyle = "#f2f6f9";
+        // Premium canvas background
+        const pageGradient = ctx.createLinearGradient(0, 0, CARD_W, CARD_H);
+        pageGradient.addColorStop(0, "#f7f9fc");
+        pageGradient.addColorStop(0.55, "#eef3f8");
+        pageGradient.addColorStop(1, "#e8eff6");
+        ctx.fillStyle = pageGradient;
         ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-        // 1. Top 4-segment ribbon bar (0..11)
-        const barH = 11;
-        ctx.fillStyle = "#092f60"; ctx.fillRect(0, 0, CARD_W * 0.40, barH);
-        ctx.fillStyle = "#0a8894"; ctx.fillRect(CARD_W * 0.40, 0, CARD_W * 0.30, barH);
-        ctx.fillStyle = "#399f3c"; ctx.fillRect(CARD_W * 0.70, 0, CARD_W * 0.18, barH);
-        ctx.fillStyle = "#f2b71d"; ctx.fillRect(CARD_W * 0.88, 0, CARD_W * 0.12 + 1, barH);
+        // Refined top brand rail
+        const brandRail = ctx.createLinearGradient(0, 0, CARD_W, 0);
+        brandRail.addColorStop(0, "#071f45");
+        brandRail.addColorStop(0.68, "#0b4d68");
+        brandRail.addColorStop(1, "#0d7b78");
+        ctx.fillStyle = brandRail;
+        ctx.fillRect(0, 0, CARD_W, 8);
+        ctx.fillStyle = "#e9b82f";
+        ctx.fillRect(CARD_W - 92, 0, 92, 8);
 
-        // 2. White Header (11..116)
+        // White header with premium spacing
         ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 11, CARD_W, 105);
-        ctx.fillStyle = "#e6edf4";
-        ctx.fillRect(0, 115, CARD_W, 1);
+        ctx.fillRect(0, 8, CARD_W, 108);
+        ctx.fillStyle = "#dfe7ef";
+        ctx.fillRect(34, 115, CARD_W - 68, 1);
 
         if (logoImgToDraw) {
-          const maxH = 84, maxW = 190;
+          const maxH = 78, maxW = 178;
           const ratio = Math.min(maxW / logoImgToDraw.width, maxH / logoImgToDraw.height);
           const lw = logoImgToDraw.width * ratio;
           const lh = logoImgToDraw.height * ratio;
-          ctx.drawImage(logoImgToDraw, 34, 11 + (105 - lh) / 2, lw, lh);
+          ctx.drawImage(logoImgToDraw, 34, 8 + (108 - lh) / 2, lw, lh);
         }
 
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
-        ctx.font = `800 27px ${fontFamily}`;
-        ctx.fillStyle = "#072750";
-        ctx.fillText(state.brand.title.toUpperCase(), CARD_W - 34, 52);
-
-        ctx.font = `500 16px ${fontFamily}`;
-        ctx.fillStyle = "#6b7d93";
-        ctx.fillText(`Quote ${state.brand.quoteId} · ${state.brand.quoteDate}`, CARD_W - 34, 80);
+        ctx.font = `800 25px ${fontFamily}`;
+        ctx.fillStyle = "#102e57";
+        ctx.fillText(state.brand.title.toUpperCase(), CARD_W - 34, 50);
+        ctx.font = `600 14px ${fontFamily}`;
+        ctx.fillStyle = "#72829a";
+        ctx.fillText(`QUOTE ${state.brand.quoteId}  •  ${state.brand.quoteDate}`, CARD_W - 34, 78);
 
         // 3. Hero Banner
         const hx = 31, hy = 131, hw = CARD_W - 62, hh = 185;
@@ -2977,11 +2983,10 @@
         ctx.shadowBlur = 18;
         ctx.shadowOffsetY = 6;
         roundRectPath(ctx, hx, hy, hw, hh, 22);
-        const hGrad = ctx.createLinearGradient(hx, hy, hx + hw, hy + hh * 0.45);
-        hGrad.addColorStop(0, "#021d42");
-        hGrad.addColorStop(0.46, "#072a57");
-        hGrad.addColorStop(0.78, "#0c4d6f");
-        hGrad.addColorStop(1, "#0a6871");
+        const hGrad = ctx.createLinearGradient(hx, hy, hx + hw, hy + hh);
+        hGrad.addColorStop(0, "#071d42");
+        hGrad.addColorStop(0.52, "#123d67");
+        hGrad.addColorStop(1, "#08747b");
         ctx.fillStyle = hGrad;
         ctx.fill();
         ctx.restore();
@@ -3027,9 +3032,9 @@
 
         // Expires box
         roundRectPath(ctx, expX, boxY, expW, boxH, 14);
-        ctx.fillStyle = "rgba(255,255,255,0.12)";
+        ctx.fillStyle = "rgba(255,255,255,0.10)";
         ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.09)";
+        ctx.strokeStyle = "rgba(255,255,255,0.18)";
         ctx.lineWidth = 1;
         ctx.stroke();
 
@@ -3047,7 +3052,7 @@
 
         // NCB box
         roundRectPath(ctx, ncbX, boxY, ncbW, boxH, 14);
-        ctx.fillStyle = "#3ea540";
+        ctx.fillStyle = "#248b70";
         ctx.fill();
         ctx.font = `500 13.5px ${fontFamily}`;
         ctx.fillStyle = "#e8ffe9";
@@ -3067,16 +3072,16 @@
         // 4. Comparison Table Card
         const tx = 31, ty = 331, tw = CARD_W - 62, th = 588;
         ctx.save();
-        ctx.shadowColor = "rgba(9, 47, 96, 0.07)";
-        ctx.shadowBlur = 20;
-        ctx.shadowOffsetY = 5;
+        ctx.shadowColor = "rgba(15, 39, 72, 0.13)";
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 8;
         roundRectPath(ctx, tx, ty, tw, th, 22);
         ctx.fillStyle = "#ffffff";
         ctx.fill();
         ctx.restore();
         roundRectPath(ctx, tx, ty, tw, th, 22);
-        ctx.strokeStyle = "#e6edf3";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#dde6ef";
+        ctx.lineWidth = 1.2;
         ctx.stroke();
 
         const innerX = tx, innerW = tw;
@@ -3107,8 +3112,11 @@
           const cx = colX(i) + 4, cw = colW - 8;
           const isBest = i === bestIdx;
           roundRectPath(ctx, cx, hdrTop, cw, hdrH, 13);
-          ctx.fillStyle = isBest ? "#0a2b56" : "#eff5fb";
+          ctx.fillStyle = isBest ? "#102f55" : "#f5f8fb";
           ctx.fill();
+          ctx.strokeStyle = isBest ? "#102f55" : "#dfe7f0";
+          ctx.lineWidth = 1;
+          ctx.stroke();
 
           if (isBest) {
             const bw = Math.min(cw - 4, 86), bh = 22;
@@ -3159,7 +3167,7 @@
         });
 
         // Comprehensive Premium checklist
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#f9fbfd";
         ctx.fillRect(innerX, comprehensiveY, innerW, comprehensiveH);
         ctx.textAlign = "left";
         ctx.font = `800 17px ${fontFamily}`;
@@ -3174,11 +3182,11 @@
 
         // Add-ons Header (edge-to-edge)
         if (enabledAddons.length > 0) {
-          ctx.fillStyle = "#e4f4f4";
+          ctx.fillStyle = "#edf6f7";
           ctx.fillRect(innerX, addHdrY, innerW, addHdrH);
           ctx.textAlign = "left";
           ctx.font = `800 17.5px ${fontFamily}`;
-          ctx.fillStyle = "#0b7d84";
+          ctx.fillStyle = "#08757d";
           const hdrTxt = "Add-ons checklist";
           ctx.fillText(hdrTxt, labelX, addHdrY + addHdrH / 2 + 0.5);
           const hdrW = ctx.measureText(hdrTxt).width;
@@ -3264,10 +3272,10 @@
         const rightW = tw - callGap - leftW;
 
         roundRectPath(ctx, tx, callY, leftW, callH, 14);
-        ctx.fillStyle = "#fcf4dd";
+        ctx.fillStyle = "#fff9ec";
         ctx.fill();
-        ctx.strokeStyle = "#e4b640";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#efdca8";
+        ctx.lineWidth = 1;
         ctx.stroke();
 
         ctx.textAlign = "left";
@@ -3275,17 +3283,20 @@
         drawRichParagraph(ctx, state.notes.leftBold, state.notes.leftText, tx + 17, callY + 15, leftW - 34, 21.5, 14.0);
 
         roundRectPath(ctx, tx + leftW + callGap, callY, rightW, callH, 14);
-        ctx.fillStyle = "#e9f7e6";
+        ctx.fillStyle = "#f1f8f4";
         ctx.fill();
-        ctx.strokeStyle = "#4ca650";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#cbe8d2";
+        ctx.lineWidth = 1;
         ctx.stroke();
         drawRichParagraph(ctx, state.notes.rightBold, state.notes.rightText, tx + leftW + callGap + 19, callY + 16, rightW - 38, 21.5, 15);
 
         // 6. Gold CTA Banner
         const ctaY = callY + callH + 17, ctaH = 94;
         roundRectPath(ctx, tx, ctaY, tw, ctaH, 18);
-        ctx.fillStyle = "#f3b61f";
+        const ctaGradient = ctx.createLinearGradient(tx, ctaY, tx + tw, ctaY);
+        ctaGradient.addColorStop(0, "#f3bd45");
+        ctaGradient.addColorStop(1, "#e8a927");
+        ctx.fillStyle = ctaGradient;
         ctx.fill();
 
         const ctaText = getEffectiveCta();
@@ -3300,14 +3311,14 @@
 
         const cbtnW = 228, cbtnH = 62, cbtnX = tx + tw - 26 - cbtnW, cbtnY = ctaY + (ctaH - cbtnH) / 2;
         roundRectPath(ctx, cbtnX, cbtnY, cbtnW, cbtnH, 16);
-        ctx.fillStyle = "#061f45";
+        ctx.fillStyle = "#102f55";
         ctx.fill();
         ctx.textAlign = "center";
         ctx.font = `800 18.5px ${fontFamily}`;
         ctx.fillStyle = "#ffffff";
         ctx.fillText(state.notes.ctaButtonTitle, cbtnX + cbtnW / 2, cbtnY + 23, cbtnW - 18);
         ctx.font = `700 14.5px ${fontFamily}`;
-        ctx.fillStyle = "#f4b720";
+        ctx.fillStyle = "#f6c85d";
         ctx.fillText(state.notes.ctaButtonPhone, cbtnX + cbtnW / 2, cbtnY + 45, cbtnW - 18);
 
         // 7. Disclaimer
@@ -3322,15 +3333,21 @@
 
         // 8. Footer bar
         const fH = 55, fY = CARD_H - fH;
-        ctx.fillStyle = "#0a2d65";
+        const footerGradient = ctx.createLinearGradient(0, fY, CARD_W, fY);
+        footerGradient.addColorStop(0, "#071f45");
+        footerGradient.addColorStop(0.72, "#123d67");
+        footerGradient.addColorStop(1, "#08747b");
+        ctx.fillStyle = footerGradient;
         ctx.fillRect(0, fY, CARD_W, fH);
+        ctx.fillStyle = "#e8b82f";
+        ctx.fillRect(0, fY, 92, 3);
         ctx.textBaseline = "middle";
         ctx.font = `700 16.5px ${fontFamily}`;
         ctx.textAlign = "left";
         ctx.fillStyle = "#ffffff";
         ctx.fillText(state.brand.website, 34, fY + fH / 2);
         ctx.textAlign = "center";
-        ctx.fillStyle = "#f4b720";
+        ctx.fillStyle = "#f4c85a";
         ctx.fillText(state.brand.tagline, CARD_W / 2, fY + fH / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = "#ffffff";
