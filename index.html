@@ -1563,28 +1563,31 @@
 
     /* Goods-carrying quote sheet overrides */
     .quote-card {
-      --q-navy: #14243b;
-      --q-navy-2: #1f3557;
-      --q-blue: #315b85;
-      --q-accent: #d5a53a;
-      --q-ink: #1c2738;
-      --q-muted: #697386;
-      --q-line: #d9dee7;
-      --q-soft: #f5f7fa;
+      --q-navy: #10253f;
+      --q-navy-2: #1c3d63;
+      --q-blue: #2f6688;
+      --q-teal: #16807a;
+      --q-accent: #dcaa3d;
+      --q-ink: #17202d;
+      --q-muted: #68758a;
+      --q-line: #dce3ec;
+      --q-soft: #f3f6fa;
       max-width: 794px;
       width: 794px;
-      background: #f1f3f6;
+      background:
+        radial-gradient(circle at 92% 8%, rgba(22, 128, 122, 0.08), transparent 220px),
+        #eef2f6;
       color: var(--q-ink);
       font-family: "Segoe UI", Arial, sans-serif;
-      border: 1px solid #cfd5df;
-      box-shadow: 0 12px 34px rgba(31, 41, 55, 0.12);
+      border: 1px solid #ccd6e2;
+      box-shadow: 0 18px 46px rgba(16, 37, 63, 0.16);
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
     }
 
     .qc-topbar {
-      height: 8px;
-      background: var(--q-navy);
+      height: 10px;
+      background: linear-gradient(90deg, var(--q-navy) 0 58%, var(--q-teal) 58% 88%, var(--q-accent) 88%);
     }
 
     .qc-topbar > div {
@@ -1592,21 +1595,23 @@
       width: auto !important;
     }
 
-    .qc-topbar .seg-navy { background: var(--q-navy) !important; }
-    .qc-topbar .seg-teal { background: #55779a !important; }
-    .qc-topbar .seg-green { background: #8a9aaf !important; }
-    .qc-topbar .seg-gold { background: var(--q-accent) !important; }
+    .qc-topbar .seg-navy { background: transparent !important; }
+    .qc-topbar .seg-teal { background: transparent !important; }
+    .qc-topbar .seg-green { background: transparent !important; }
+    .qc-topbar .seg-gold { background: transparent !important; }
 
     .qc-header {
-      height: 92px;
-      padding: 0 28px;
-      border-bottom: 2px solid var(--q-navy);
+      height: 104px;
+      padding: 0 30px;
+      border-bottom: 3px solid var(--q-accent);
+      background:
+        linear-gradient(90deg, #ffffff 0 76%, rgba(22, 128, 122, 0.07) 76%);
     }
 
     .qc-doc-title {
       color: var(--q-navy);
-      font-size: 24px;
-      letter-spacing: 0.045em;
+      font-size: 26px;
+      letter-spacing: 0.055em;
     }
 
     .qc-quote-meta {
@@ -1621,17 +1626,20 @@
       grid-template-rows: auto 1fr auto;
       gap: 12px;
       padding: 14px 24px 12px;
-      background: #f7f8fa;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.72), rgba(239,243,248,0.92)),
+        #eff3f8;
     }
 
     .qc-hero {
       grid-column: 1 / -1;
-      border: 1px solid #cfd6e0;
-      border-radius: 8px;
-      padding: 13px 16px 11px;
-      background: #ffffff;
+      border: 1px solid #d5dde8;
+      border-radius: 12px;
+      padding: 16px 18px 13px;
+      background:
+        linear-gradient(110deg, #ffffff 0%, #ffffff 68%, #eef7f6 68%, #f8fbfb 100%);
       color: var(--q-ink);
-      box-shadow: none;
+      box-shadow: 0 8px 22px rgba(16, 37, 63, 0.07);
     }
 
     .qc-hero-top {
@@ -1641,24 +1649,24 @@
 
     .qc-customer-name {
       color: var(--q-navy);
-      font-size: 25px;
+      font-size: 28px;
       letter-spacing: -0.02em;
     }
 
     .qc-vehicle-name {
       color: var(--q-blue);
-      font-size: 15px;
+      font-size: 16px;
       margin-top: 3px;
     }
 
     .qc-reg-pill {
-      background: var(--q-soft);
-      border: 1px solid var(--q-line);
+      background: #edf5f5;
+      border: 1px solid #bfdad8;
       color: var(--q-navy);
       font-size: 13px;
-      padding: 4px 12px;
+      padding: 5px 14px;
       margin-top: 7px;
-      border-radius: 5px;
+      border-radius: 999px;
     }
 
     .qc-hero-metrics {
@@ -1672,13 +1680,13 @@
     }
 
     .qc-metric-expires {
-      background: #f7f8fa;
-      border: 1px solid var(--q-line);
+      background: #f7f9fc;
+      border: 1px solid #dde5ef;
       min-width: 128px;
     }
 
     .qc-metric-ncb {
-      background: var(--q-navy-2);
+      background: linear-gradient(145deg, var(--q-teal), #0f5f68);
       min-width: 112px;
     }
 
@@ -1724,11 +1732,12 @@
       content: "SHARE RC / COPY  •  PAYMENT LINK  •  POLICY ISSUANCE";
       display: block;
       margin-top: 8px;
-      padding: 6px 8px;
-      border: 1px solid #dfe3ea;
-      background: #f8f9fb;
+      padding: 8px 10px;
+      border: 1px solid #d7e1e9;
+      border-radius: 7px;
+      background: #f7fafb;
       color: var(--q-navy-2);
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.055em;
       text-align: center;
@@ -1737,9 +1746,9 @@
     .qc-table-card {
       grid-column: 1;
       grid-row: 2;
-      border-radius: 8px;
-      border: 1px solid var(--q-line);
-      box-shadow: none;
+      border-radius: 12px;
+      border: 1px solid #d9e1eb;
+      box-shadow: 0 8px 22px rgba(16, 37, 63, 0.065);
       padding-top: 0;
       min-height: 0;
     }
@@ -1755,33 +1764,34 @@
     }
 
     .qc-row-headers {
-      background: var(--q-navy);
-      padding: 8px 8px 7px;
-      border-radius: 7px 7px 0 0;
+      background: linear-gradient(90deg, var(--q-navy), var(--q-navy-2));
+      padding: 10px 8px 9px;
+      border-radius: 11px 11px 0 0;
     }
 
     .qc-ins-pill,
     .qc-ins-pill.best {
-      height: 42px;
-      border: 1px solid #ffffff;
-      border-radius: 5px;
+      height: 50px;
+      border: 1px solid #e3e8ef;
+      border-radius: 8px;
       background: #ffffff;
       color: var(--q-navy);
-      box-shadow: none;
+      box-shadow: 0 4px 10px rgba(16, 37, 63, 0.12);
     }
 
     .qc-ins-pill.best {
-      background: #f7fafc;
+      background: #ffffff;
       border-color: var(--q-accent);
     }
 
     .qc-best-badge {
       top: -17px;
-      background: var(--q-accent);
+      background: linear-gradient(90deg, #e9bd55, #d6a534);
       color: #2d2a22;
-      border-radius: 4px;
-      font-size: 9px;
-      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      padding: 3px 9px;
+      box-shadow: 0 3px 8px rgba(177, 128, 24, 0.22);
     }
 
     .qc-row-label {
@@ -1809,10 +1819,10 @@
     }
 
     .qc-row-addons-hdr {
-      background: #edf1f6 !important;
+      background: linear-gradient(90deg, #edf5f5, #f5f8fb) !important;
       min-height: 32px;
-      border-top: 1px solid var(--q-line);
-      border-bottom: 1px solid var(--q-line);
+      border-top: 1px solid #d8e5e7;
+      border-bottom: 1px solid #d8e5e7;
     }
 
     .qc-addons-hdr-inner {
@@ -1869,6 +1879,39 @@
       margin: 3px 4px;
     }
 
+    .qc-row-payable {
+      background: linear-gradient(90deg, #ffffff 0 27%, #f7fafc 27%) !important;
+    }
+
+    .qc-row-cashback {
+      background: #f8fafc;
+    }
+
+    .qc-row-comprehensive,
+    .qc-row-addon {
+      position: relative;
+    }
+
+    .qc-row-addon .qc-label-title {
+      letter-spacing: 0.01em;
+    }
+
+    .qc-row-addon .qc-cell-num {
+      color: var(--q-teal);
+      font-weight: 800;
+    }
+
+    .qc-row-comprehensive::after,
+    .qc-row-addon::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      height: 1px;
+      background: #edf0f4;
+    }
+
     .qc-callouts {
       grid-column: 2;
       grid-row: 2;
@@ -1880,19 +1923,19 @@
 
     .qc-callout {
       min-height: 108px;
-      border-radius: 8px;
-      padding: 13px 14px;
-      box-shadow: none;
+      border-radius: 11px;
+      padding: 15px 16px;
+      box-shadow: 0 7px 18px rgba(16, 37, 63, 0.055);
     }
 
     .qc-callout-amber {
-      background: #fffaf0;
-      border: 1px solid #e8d39b;
+      background: linear-gradient(145deg, #fffaf0, #fff4d9);
+      border: 1px solid #e8cf86;
     }
 
     .qc-callout-green {
-      background: #f3f8f5;
-      border: 1px solid #cadfd1;
+      background: linear-gradient(145deg, #f4fbf8, #eaf6f1);
+      border: 1px solid #bcdccf;
     }
 
     .qc-callout::after {
@@ -1911,9 +1954,11 @@
       grid-column: 1 / -1;
       grid-row: 3;
       min-height: 72px;
-      border: 1px solid #cfb466;
-      border-radius: 7px;
-      background: #f6ecd2;
+      border: 1px solid #cfad49;
+      border-radius: 10px;
+      background:
+        linear-gradient(90deg, #fff7e3, #f4dfad);
+      box-shadow: 0 8px 20px rgba(135, 96, 20, 0.10);
     }
 
     .qc-cta-headline {
@@ -1927,8 +1972,8 @@
     }
 
     .qc-cta-btn {
-      border-radius: 6px;
-      background: var(--q-navy);
+      border-radius: 8px;
+      background: linear-gradient(145deg, var(--q-navy), var(--q-navy-2));
     }
 
     .qc-callouts,
@@ -3134,7 +3179,7 @@
       calc.insurers.forEach((ins, idx) => {
         const isBest = idx === bestIdx;
         const logo = ins.logoPath
-            ? `<img src="${encodeURI(ins.logoPath)}" alt="${escapeHtml(ins.name)} logo" style="width:72px;height:58px;object-fit:contain;" />`
+            ? `<img src="${encodeURI(ins.logoPath)}" alt="${escapeHtml(ins.name)} logo" style="width:86px;height:68px;object-fit:contain;" />`
           : "";
         html += `<div class="qc-col-header-cell">
           ${isBest ? `<div class="qc-best-badge">Best price</div>` : ""}
