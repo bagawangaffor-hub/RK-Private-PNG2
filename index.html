@@ -3395,29 +3395,29 @@
         const ctx = canvas.getContext("2d");
         ctx.scale(scale, scale);
 
-        // Premium canvas background
+        // Premium goods quote sheet background
         const pageGradient = ctx.createLinearGradient(0, 0, CARD_W, CARD_H);
-        pageGradient.addColorStop(0, "#f7f9fc");
-        pageGradient.addColorStop(0.55, "#eef3f8");
-        pageGradient.addColorStop(1, "#e8eff6");
+        pageGradient.addColorStop(0, "#f8fafc");
+        pageGradient.addColorStop(0.55, "#f1f4f8");
+        pageGradient.addColorStop(1, "#edf2f7");
         ctx.fillStyle = pageGradient;
         ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-        // Refined top brand rail
+        // Premium top brand rail
         const brandRail = ctx.createLinearGradient(0, 0, CARD_W, 0);
-        brandRail.addColorStop(0, "#071f45");
-        brandRail.addColorStop(0.68, "#0b4d68");
-        brandRail.addColorStop(1, "#0d7b78");
+        brandRail.addColorStop(0, "#10253f");
+        brandRail.addColorStop(0.72, "#1c3d63");
+        brandRail.addColorStop(1, "#16807a");
         ctx.fillStyle = brandRail;
-        ctx.fillRect(0, 0, CARD_W, 8);
-        ctx.fillStyle = "#e9b82f";
-        ctx.fillRect(CARD_W - 92, 0, 92, 8);
+        ctx.fillRect(0, 0, CARD_W, 10);
+        ctx.fillStyle = "#dcaa3d";
+        ctx.fillRect(CARD_W - 92, 0, 92, 10);
 
         // White header with premium spacing
         ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 8, CARD_W, 108);
-        ctx.fillStyle = "#dfe7ef";
-        ctx.fillRect(34, 115, CARD_W - 68, 1);
+        ctx.fillRect(0, 10, CARD_W, 106);
+        ctx.fillStyle = "#dcaa3d";
+        ctx.fillRect(34, 114, CARD_W - 68, 3);
 
         if (logoImgToDraw) {
           const maxH = 78, maxW = 178;
@@ -3430,47 +3430,36 @@
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
         ctx.font = `800 25px ${fontFamily}`;
-        ctx.fillStyle = "#102e57";
+        ctx.fillStyle = "#10253f";
         ctx.fillText(state.brand.title.toUpperCase(), CARD_W - 34, 50);
         ctx.font = `600 14px ${fontFamily}`;
         ctx.fillStyle = "#72829a";
         ctx.fillText(`QUOTE ${state.brand.quoteId}  •  ${state.brand.quoteDate}`, CARD_W - 34, 78);
 
-        // 3. Hero Banner
+        // 3. Light premium customer/metadata strip
         const hx = 31, hy = 131, hw = CARD_W - 62, hh = 185;
         ctx.save();
-        ctx.shadowColor = "rgba(4, 30, 66, 0.16)";
+        ctx.shadowColor = "rgba(16, 37, 63, 0.10)";
         ctx.shadowBlur = 18;
         ctx.shadowOffsetY = 6;
-        roundRectPath(ctx, hx, hy, hw, hh, 22);
-        const hGrad = ctx.createLinearGradient(hx, hy, hx + hw, hy + hh);
-        hGrad.addColorStop(0, "#071d42");
-        hGrad.addColorStop(0.52, "#123d67");
-        hGrad.addColorStop(1, "#08747b");
-        ctx.fillStyle = hGrad;
+        roundRectPath(ctx, hx, hy, hw, hh, 12);
+        ctx.fillStyle = "#ffffff";
         ctx.fill();
         ctx.restore();
-
-        // Radial teal glow bottom-right inside hero
-        ctx.save();
-        roundRectPath(ctx, hx, hy, hw, hh, 22);
-        ctx.clip();
-        const rGrad = ctx.createRadialGradient(hx + hw, hy + hh, 20, hx + hw, hy + hh, 340);
-        rGrad.addColorStop(0, "rgba(22, 138, 120, 0.65)");
-        rGrad.addColorStop(1, "rgba(22, 138, 120, 0)");
-        ctx.fillStyle = rGrad;
-        ctx.fillRect(hx, hy, hw, hh);
-        ctx.restore();
+        ctx.strokeStyle = "#dce3ec";
+        ctx.lineWidth = 1;
+        roundRectPath(ctx, hx, hy, hw, hh, 12);
+        ctx.stroke();
 
         // Customer details
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
         ctx.font = `800 34px ${fontFamily}`;
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#10253f";
         ctx.fillText(state.customer.name, hx + 26, hy + 23);
 
         ctx.font = `600 20px ${fontFamily}`;
-        ctx.fillStyle = "#f4b720";
+        ctx.fillStyle = "#2f6688";
         ctx.fillText(state.customer.vehicle, hx + 26, hy + 67);
 
         // Reg pill
@@ -3478,9 +3467,11 @@
         const regText = state.customer.regNumber;
         const regW = Math.max(130, ctx.measureText(regText).width + 36);
         roundRectPath(ctx, hx + 26, hy + 100, regW, 32, 16);
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#edf5f5";
         ctx.fill();
-        ctx.fillStyle = "#06254d";
+        ctx.strokeStyle = "#bfdad8";
+        ctx.stroke();
+        ctx.fillStyle = "#10253f";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(regText, hx + 26 + regW / 2, hy + 116);
@@ -3492,27 +3483,30 @@
 
         // Expires box
         roundRectPath(ctx, expX, boxY, expW, boxH, 14);
-        ctx.fillStyle = "rgba(255,255,255,0.10)";
+        ctx.fillStyle = "#f7f9fc";
         ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.18)";
+        ctx.strokeStyle = "#dde5ef";
         ctx.lineWidth = 1;
         ctx.stroke();
 
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
         ctx.font = `500 13.5px ${fontFamily}`;
-        ctx.fillStyle = "#d6e4f2";
+        ctx.fillStyle = "#68758a";
         ctx.fillText("Expires", expX + 18, boxY + 14);
         ctx.font = `800 23px ${fontFamily}`;
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#10253f";
         ctx.fillText(state.customer.expiryDate, expX + 18, boxY + 36);
         ctx.font = `700 14px ${fontFamily}`;
-        ctx.fillStyle = "#f4b720";
+        ctx.fillStyle = "#dcaa3d";
         ctx.fillText(calc.daysLeftText, expX + 18, boxY + 67);
 
         // NCB box
         roundRectPath(ctx, ncbX, boxY, ncbW, boxH, 14);
-        ctx.fillStyle = "#248b70";
+        const ncbGrad = ctx.createLinearGradient(ncbX, boxY, ncbX + ncbW, boxY + boxH);
+        ncbGrad.addColorStop(0, "#16807a");
+        ncbGrad.addColorStop(1, "#0f5f68");
+        ctx.fillStyle = ncbGrad;
         ctx.fill();
         ctx.font = `500 13.5px ${fontFamily}`;
         ctx.fillStyle = "#e8ffe9";
@@ -3526,11 +3520,23 @@
 
         // Hero footnote
         ctx.font = `500 13.5px ${fontFamily}`;
-        ctx.fillStyle = "#dce9f5";
+        ctx.fillStyle = "#68758a";
         ctx.fillText(getEffectiveNcbNote(), hx + 26, hy + 150, hw - 52);
 
-        // 4. Comparison Table Card
-        const tx = 31, ty = 331, tw = CARD_W - 62, th = 588;
+        roundRectPath(ctx, hx + 26, hy + 168, hw - 52, 24, 6);
+        ctx.fillStyle = "#f7fafb";
+        ctx.fill();
+        ctx.strokeStyle = "#d7e1e9";
+        ctx.stroke();
+        ctx.fillStyle = "#1c3d63";
+        ctx.textAlign = "center";
+        ctx.font = `800 10.5px ${fontFamily}`;
+        ctx.fillText("SHARE RC / COPY  •  PAYMENT LINK  •  POLICY ISSUANCE", hx + hw / 2, hy + 184);
+
+        // 4. Asymmetric comparison table (1.35fr left / 0.9fr right)
+        const fullTx = 31, fullTw = CARD_W - 62;
+        const rightW = 250, gap = 14;
+        const tx = fullTx, ty = 331, tw = fullTw - rightW - gap, th = 588;
         ctx.save();
         ctx.shadowColor = "rgba(15, 39, 72, 0.13)";
         ctx.shadowBlur = 24;
@@ -3726,50 +3732,59 @@
           ctx.fillText(formatINR(ins.payable), colX(i) + colW / 2, payableY + smallRowH / 2 + 0.5, colW - 8);
         });
 
-        // 5. Two Callouts
-        const callY = ty + th + 15, callH = 92, callGap = 16;
-        const leftW = (tw - callGap) * (1.56 / 2.56);
-        const rightW = tw - callGap - leftW;
-
-        roundRectPath(ctx, tx, callY, leftW, callH, 14);
-        ctx.fillStyle = "#fff9ec";
+        // 5. Right stacked support cards
+        const supportX = tx + tw + gap, supportY = ty, supportW = rightW;
+        const supportGap = 14, supportH = 274;
+        roundRectPath(ctx, supportX, supportY, supportW, supportH, 12);
+        ctx.fillStyle = "#fff9e8";
         ctx.fill();
-        ctx.strokeStyle = "#efdca8";
+        ctx.strokeStyle = "#e8cf86";
         ctx.lineWidth = 1;
         ctx.stroke();
-
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        drawRichParagraph(ctx, state.notes.leftBold, state.notes.leftText, tx + 17, callY + 15, leftW - 34, 21.5, 14.0);
+        drawRichParagraph(ctx, state.notes.leftBold, state.notes.leftText, supportX + 16, supportY + 18, supportW - 32, 20, 13);
+        roundRectPath(ctx, supportX + 14, supportY + supportH - 46, supportW - 28, 30, 6);
+        ctx.fillStyle = "#10253f";
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `800 11px ${fontFamily}`;
+        ctx.fillText("WHATSAPP SUPPORT", supportX + supportW / 2, supportY + supportH - 31);
 
-        roundRectPath(ctx, tx + leftW + callGap, callY, rightW, callH, 14);
+        const support2Y = supportY + supportH + supportGap;
+        roundRectPath(ctx, supportX, support2Y, supportW, 300, 12);
         ctx.fillStyle = "#f1f8f4";
         ctx.fill();
-        ctx.strokeStyle = "#cbe8d2";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#bcdccf";
         ctx.stroke();
-        drawRichParagraph(ctx, state.notes.rightBold, state.notes.rightText, tx + leftW + callGap + 19, callY + 16, rightW - 38, 21.5, 15);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        drawRichParagraph(ctx, state.notes.rightBold, state.notes.rightText, supportX + 16, support2Y + 18, supportW - 32, 20, 13);
 
-        // 6. Gold CTA Banner
-        const ctaY = callY + callH + 17, ctaH = 94;
-        roundRectPath(ctx, tx, ctaY, tw, ctaH, 18);
-        const ctaGradient = ctx.createLinearGradient(tx, ctaY, tx + tw, ctaY);
-        ctaGradient.addColorStop(0, "#f3bd45");
-        ctaGradient.addColorStop(1, "#e8a927");
+        // 6. Full-width premium CTA
+        const ctaY = ty + th + 16, ctaH = 94;
+        roundRectPath(ctx, tx, ctaY, fullTw, ctaH, 12);
+        const ctaGradient = ctx.createLinearGradient(tx, ctaY, tx + fullTw, ctaY);
+        ctaGradient.addColorStop(0, "#fff7e3");
+        ctaGradient.addColorStop(1, "#f0dda8");
         ctx.fillStyle = ctaGradient;
         ctx.fill();
+        ctx.strokeStyle = "#cfad49";
+        ctx.stroke();
 
         const ctaText = getEffectiveCta();
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.font = `800 23.5px ${fontFamily}`;
         ctx.fillStyle = "#071e40";
-        ctx.fillText(ctaText.headline, tx + 26, ctaY + 34, tw - 290);
+        ctx.fillText(ctaText.headline, tx + 26, ctaY + 34, fullTw - 290);
         ctx.font = `500 15.5px ${fontFamily}`;
         ctx.fillStyle = "#1b2f4b";
-        ctx.fillText(ctaText.subline, tx + 26, ctaY + 63, tw - 290);
+        ctx.fillText(ctaText.subline, tx + 26, ctaY + 63, fullTw - 290);
 
-        const cbtnW = 228, cbtnH = 62, cbtnX = tx + tw - 26 - cbtnW, cbtnY = ctaY + (ctaH - cbtnH) / 2;
+        const cbtnW = 228, cbtnH = 62, cbtnX = tx + fullTw - 26 - cbtnW, cbtnY = ctaY + (ctaH - cbtnH) / 2;
         roundRectPath(ctx, cbtnX, cbtnY, cbtnW, cbtnH, 16);
         ctx.fillStyle = "#102f55";
         ctx.fill();
