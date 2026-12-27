@@ -1771,6 +1771,10 @@
             }
           });
         }
+        const bestInsurer = insurers[bestIndex];
+        insurers.splice(bestIndex, 1);
+        insurers.unshift(bestInsurer);
+        bestIndex = 0;
       }
 
       let daysLeftText = payload.customer.daysLeftText || "";
@@ -2400,11 +2404,11 @@
       calc.insurers.forEach((ins, idx) => {
         const isBest = idx === bestIdx;
         const logo = ins.logoPath
-          ? `<img src="${encodeURI(ins.logoPath)}" alt="${escapeHtml(ins.name)} logo" style="width:38px;height:38px;object-fit:contain;margin-right:5px;" />`
+          ? `<img src="${encodeURI(ins.logoPath)}" alt="${escapeHtml(ins.name)} logo" style="width:52px;height:42px;object-fit:contain;" />`
           : "";
         html += `<div class="qc-col-header-cell">
           ${isBest ? `<div class="qc-best-badge">Best price</div>` : ""}
-          <div class="qc-ins-pill${isBest ? " best" : ""}">${logo}<span>${escapeHtml(ins.name)}</span></div>
+          <div class="qc-ins-pill${isBest ? " best" : ""}">${logo}</div>
         </div>`;
       });
       html += `</div>`;
@@ -2414,6 +2418,14 @@
       html += `<div class="qc-row-label"><div class="qc-label-title">IDV</div><div class="qc-label-sub">Insured value of car</div></div>`;
       calc.insurers.forEach((ins, idx) => {
         html += `<div class="qc-cell-num${idx === bestIdx ? " qc-best-bg" : ""}">${ins.idvFormatted}</div>`;
+      });
+      html += `</div>`;
+
+      // Comprehensive premium checklist
+      html += `<div class="qc-row qc-row-addon" style="grid-template-columns:${colTemplate};">`;
+      html += `<div class="qc-row-label"><div class="qc-label-title">Comprehensive Premium</div></div>`;
+      calc.insurers.forEach((ins, idx) => {
+        html += `<div class="qc-cell-num${idx === bestIdx ? " qc-best-bg" : ""}">✓</div>`;
       });
       html += `</div>`;
 
@@ -2444,7 +2456,7 @@
       html += `<div class="qc-row qc-row-cashback" style="grid-template-columns:${colTemplate};">`;
       html += `<div class="qc-row-label"><div class="qc-label-title">Total Cashback</div></div>`;
       calc.insurers.forEach((ins, idx) => {
-        html += `<div class="qc-cell-num">${formatINR(ins.cashback)} (${ins.cashbackPercent}%)</div>`;
+        html += `<div class="qc-cell-num">${formatINR(ins.cashback)}</div>`;
       });
       html += `</div>`;
 
@@ -2766,7 +2778,8 @@
         // Vertical row coordinates inside table card
         const hdrTop = ty + 28, hdrH = 54;
         const idvY = hdrTop + hdrH + 10, idvH = 60;
-        const addHdrY = idvY + idvH, addHdrH = enabledAddons.length ? 44 : 0;
+        const comprehensiveY = idvY + idvH, comprehensiveH = 44;
+        const addHdrY = comprehensiveY + comprehensiveH, addHdrH = enabledAddons.length ? 44 : 0;
         const comboH = 78, smallRowH = 55;
         const payableY = ty + th - smallRowH;
         const cashbackY = payableY - smallRowH;
@@ -2807,16 +2820,6 @@
             const logoH = companyLogo.height * logoRatio;
             ctx.drawImage(companyLogo, colX(i) + (colW - logoW) / 2, hdrTop + 3, logoW, logoH);
           }
-          const nameLines = String(ins.name || "").split("\n").filter(Boolean);
-          if (nameLines.length === 1) {
-            ctx.fillText(nameLines[0], colX(i) + colW / 2, hdrTop + (companyLogo ? 43 : hdrH / 2 + 0.5), cw - 6);
-          } else {
-            const lh = 18;
-            const startY = hdrTop + hdrH / 2 - ((nameLines.length - 1) * lh) / 2;
-            nameLines.slice(0, 2).forEach((ln, li) => {
-              ctx.fillText(ln, colX(i) + colW / 2, startY + li * lh, cw - 6);
-            });
-          }
         });
 
         // Best column tint for IDV
@@ -2838,6 +2841,20 @@
         ctx.fillStyle = "#1a2d45";
         calc.insurers.forEach((ins, i) => {
           ctx.fillText(ins.idvFormatted, colX(i) + colW / 2, idvY + idvH / 2 + 0.5, colW - 8);
+        });
+
+        // Comprehensive Premium checklist
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(innerX, comprehensiveY, innerW, comprehensiveH);
+        ctx.textAlign = "left";
+        ctx.font = `800 17px ${fontFamily}`;
+        ctx.fillStyle = "#0b2447";
+        ctx.fillText("Comprehensive Premium", labelX, comprehensiveY + comprehensiveH / 2);
+        ctx.textAlign = "center";
+        ctx.font = `800 18px ${fontFamily}`;
+        ctx.fillStyle = "#1a2d45";
+        calc.insurers.forEach((ins, i) => {
+          ctx.fillText("✓", colX(i) + colW / 2, comprehensiveY + comprehensiveH / 2 + 0.5, colW - 8);
         });
 
         // Add-ons Header (edge-to-edge)
