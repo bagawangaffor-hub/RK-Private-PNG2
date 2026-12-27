@@ -2182,7 +2182,7 @@
             </div>
             <div class="field">
               <label for="brandTagline">Footer Tagline</label>
-              <input type="text" id="brandTagline" />
+              <input type="text" id="brandTagline" value="The Name You can Trust" readonly />
             </div>
             <div class="field span-2">
               <label for="brandWhatsapp">Footer Contact</label>
@@ -2338,7 +2338,7 @@
             <!-- Footer Bar -->
             <div class="qc-footer">
               <div class="qc-footer-left" id="qcFooterLeft" hidden></div>
-              <div class="qc-footer-mid" id="qcFooterMid">Protect • Plan • Grow</div>
+              <div class="qc-footer-mid" id="qcFooterMid">The Name You can Trust</div>
               <div class="qc-footer-right" id="qcFooterRight">RK INSURANCE</div>
             </div>
           </div>
@@ -2363,6 +2363,7 @@
 
     const FIXED_BRAND_NAME = "RK INSURANCE";
     const FIXED_CTA_PHONE = "Call +91 9986944747";
+    const FIXED_TAGLINE = "The Name You can Trust";
 
     const DEFAULT_STATE = {
       brand: {
@@ -2371,7 +2372,7 @@
         quoteId: "AOS-20261124-AOS001",
         quoteDate: "24 Nov 2026",
         website: "www.artofsecure.com",
-        tagline: "Protect • Plan • Grow",
+        tagline: "The Name You can Trust",
         whatsapp: "WhatsApp +91 97424 26666",
         logoDataUrl: ""
       },
@@ -2669,18 +2670,10 @@
     }
 
     function refreshLogoImages() {
-      const svgStr = buildLogoSvgString(state.brand.name);
       const img = new Image();
       img.onload = () => { defaultLogoImg = img; };
-      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
-
-      if (state.brand.logoDataUrl) {
-        const cImg = new Image();
-        cImg.onload = () => { customLogoImg = cImg; };
-        cImg.src = state.brand.logoDataUrl;
-      } else {
-        customLogoImg = null;
-      }
+      img.src = "RK INSURANCE LOGO.jpeg";
+      customLogoImg = null;
     }
 
     /* ============================================================
@@ -2712,7 +2705,7 @@
       bindText("brandQuoteId", () => state.brand.quoteId, v => state.brand.quoteId = v);
       bindText("brandQuoteDate", () => state.brand.quoteDate, v => state.brand.quoteDate = v);
       bindText("brandWebsite", () => state.brand.website, v => state.brand.website = v);
-      bindText("brandTagline", () => state.brand.tagline, v => state.brand.tagline = v);
+      bindText("brandTagline", () => FIXED_TAGLINE, v => state.brand.tagline = FIXED_TAGLINE);
       bindText("brandWhatsapp", () => state.brand.whatsapp, v => state.brand.whatsapp = v);
 
       bindText("custName", () => state.customer.name, v => state.customer.name = v);
@@ -2843,7 +2836,7 @@
       document.getElementById("brandQuoteId").value = state.brand.quoteId;
       document.getElementById("brandQuoteDate").value = state.brand.quoteDate;
       document.getElementById("brandWebsite").value = state.brand.website;
-      document.getElementById("brandTagline").value = state.brand.tagline;
+      document.getElementById("brandTagline").value = FIXED_TAGLINE;
       document.getElementById("brandWhatsapp").value = state.brand.whatsapp;
 
       document.getElementById("custName").value = state.customer.name;
@@ -3142,11 +3135,7 @@
     function renderPreview() {
       // Logo
       const logoWrap = document.getElementById("qcLogoWrap");
-      if (state.brand.logoDataUrl) {
-        logoWrap.innerHTML = `<img class="qc-logo-img" src="${state.brand.logoDataUrl}" alt="${escapeHtml(state.brand.name)}" />`;
-      } else {
-        logoWrap.innerHTML = buildLogoSvgString(state.brand.name);
-      }
+      logoWrap.innerHTML = `<img class="qc-logo-img" src="RK INSURANCE LOGO.jpeg" alt="RK INSURANCE logo" />`;
 
       document.getElementById("qcDocTitle").textContent = state.brand.title;
       document.getElementById("qcQuoteMeta").textContent = "";
@@ -3258,7 +3247,7 @@
       document.getElementById("qcDisclaimer").textContent = state.notes.disclaimer;
       document.getElementById("qcFooterLeft").textContent = "";
       document.getElementById("qcFooterLeft").hidden = true;
-      document.getElementById("qcFooterMid").textContent = state.brand.tagline;
+      document.getElementById("qcFooterMid").textContent = FIXED_TAGLINE;
       document.getElementById("qcFooterRight").textContent = FIXED_BRAND_NAME;
     }
 
@@ -3366,19 +3355,10 @@
       try {
         // Ensure SVG logo image is decoded
         const logoImgToDraw = await new Promise(resolve => {
-          if (state.brand.logoDataUrl) {
-            if (customLogoImg && customLogoImg.complete) return resolve(customLogoImg);
-            const i = new Image();
-            i.onload = () => resolve(i);
-            i.onerror = () => resolve(null);
-            i.src = state.brand.logoDataUrl;
-          } else {
-            const svgStr = buildLogoSvgString(state.brand.name);
-            const i = new Image();
-            i.onload = () => resolve(i);
-            i.onerror = () => resolve(defaultLogoImg);
-            i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
-          }
+              const i = new Image();
+              i.onload = () => resolve(i);
+              i.onerror = () => resolve(defaultLogoImg);
+              i.src = "RK INSURANCE LOGO.jpeg";
         });
         const companyLogoImages = await Promise.all(calc.insurers.map(ins => ins.logoPath ? new Promise(resolve => {
           const i = new Image();
@@ -3802,7 +3782,7 @@
         ctx.fillStyle = "#ffffff";
         ctx.textAlign = "center";
         ctx.fillStyle = "#f4c85a";
-        ctx.fillText(state.brand.tagline, CARD_W / 2, fY + fH / 2);
+        ctx.fillText(FIXED_TAGLINE, CARD_W / 2, fY + fH / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = "#ffffff";
         ctx.fillText(FIXED_BRAND_NAME, CARD_W - 34, fY + fH / 2);
