@@ -1096,6 +1096,31 @@
       color: #061d3f;
     }
 
+    .qc-row-payable {
+      background: #07838a;
+      margin: 0;
+      padding: 0 10px;
+      min-height: 55px;
+      align-items: stretch;
+    }
+
+    .qc-row-payable .qc-row-label .qc-label-title,
+    .qc-row-payable .qc-cell-num {
+      color: #ffffff;
+    }
+
+    .qc-row-payable .qc-cell-num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .qc-row-payable .qc-cell-num.best {
+      background: #f5b720;
+      color: #061d3f;
+    }
+
     /* 5. Callout Boxes */
     .qc-callouts {
       display: grid;
@@ -2419,7 +2444,7 @@
       });
       html += `</div>`;
 
-      html += `<div class="qc-row" style="grid-template-columns:${colTemplate};">`;
+      html += `<div class="qc-row qc-row-payable" style="grid-template-columns:${colTemplate};">`;
       html += `<div class="qc-row-label"><div class="qc-label-title">Payable Amount</div></div>`;
       calc.insurers.forEach((ins, idx) => {
         html += `<div class="qc-cell-num${idx === bestIdx ? " best" : ""}">${formatINR(ins.payable)}</div>`;
@@ -2870,7 +2895,7 @@
         ctx.textAlign = "center";
         ctx.font = `800 21px ${fontFamily}`;
         calc.insurers.forEach((ins, i) => {
-          ctx.fillStyle = i === bestIdx ? "#061d3f" : "#ffffff";
+          ctx.fillStyle = "#ffffff";
           ctx.fillText(formatINR(ins.premium), colX(i) + colW / 2, comboY + comboH / 2 + 0.5, colW - 8);
         });
 
