@@ -1096,6 +1096,14 @@
       color: #061d3f;
     }
 
+    .qc-row-cashback .qc-cell-num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
     .qc-row-payable {
       background: #ffffff;
       margin: 0;
@@ -2433,7 +2441,7 @@
       });
       html += `</div>`;
 
-      html += `<div class="qc-row" style="grid-template-columns:${colTemplate};">`;
+      html += `<div class="qc-row qc-row-cashback" style="grid-template-columns:${colTemplate};">`;
       html += `<div class="qc-row-label"><div class="qc-label-title">Total Cashback</div></div>`;
       calc.insurers.forEach((ins, idx) => {
         html += `<div class="qc-cell-num">${formatINR(ins.cashback)} (${ins.cashbackPercent}%)</div>`;
