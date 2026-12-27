@@ -3700,7 +3700,8 @@
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(innerX, payableY, innerW, smallRowH);
         ctx.fillStyle = "#f5b720";
-        ctx.fillRect(colX(bestIdx), payableY, colW, smallRowH);
+        roundRectPath(ctx, colX(bestIdx) + 4, payableY + 3, colW - 8, smallRowH - 6, 8);
+        ctx.fill();
         ctx.textAlign = "left";
         ctx.font = `800 17px ${fontFamily}`;
         ctx.fillStyle = "#0b2447";
