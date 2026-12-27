@@ -19,6 +19,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 APP_DIR = Path(__file__).resolve().parent
 INDEX_FILE = APP_DIR / "index.html"
@@ -350,7 +351,7 @@ class QuoteRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(html_bytes)
 
     def do_GET(self) -> None:  # noqa: N802
-        path = self.path.split("?", 1)[0]
+        path = unquote(self.path.split("?", 1)[0])
         if path in ("/", "/index.html"):
             if not INDEX_FILE.exists():
                 self._send_json({"error": "index.html not found"}, HTTPStatus.NOT_FOUND)
