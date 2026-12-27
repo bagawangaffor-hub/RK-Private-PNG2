@@ -1097,16 +1097,11 @@
     }
 
     .qc-row-payable {
-      background: #07838a;
+      background: #ffffff;
       margin: 0;
       padding: 0 10px;
       min-height: 55px;
       align-items: stretch;
-    }
-
-    .qc-row-payable .qc-row-label .qc-label-title,
-    .qc-row-payable .qc-cell-num {
-      color: #ffffff;
     }
 
     .qc-row-payable .qc-cell-num {
@@ -1114,11 +1109,12 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
+      color: #0b2447;
     }
 
     .qc-row-payable .qc-cell-num.best {
-      background: #f5b720;
-      color: #061d3f;
+      background: transparent;
+      color: #0b2447;
     }
 
     /* 5. Callout Boxes */
@@ -2447,7 +2443,7 @@
       html += `<div class="qc-row qc-row-payable" style="grid-template-columns:${colTemplate};">`;
       html += `<div class="qc-row-label"><div class="qc-label-title">Payable Amount</div></div>`;
       calc.insurers.forEach((ins, idx) => {
-        html += `<div class="qc-cell-num${idx === bestIdx ? " best" : ""}">${formatINR(ins.payable)}</div>`;
+        html += `<div class="qc-cell-num">${formatINR(ins.payable)}</div>`;
       });
       html += `</div>`;
 
@@ -2911,17 +2907,15 @@
           ctx.fillText(`${formatINR(ins.cashback)} (${ins.cashbackPercent}%)`, colX(i) + colW / 2, cashbackY + smallRowH / 2 + 0.5, colW - 8);
         });
 
-        ctx.fillStyle = "#07838a";
+        ctx.fillStyle = "#ffffff";
         ctx.fillRect(innerX, payableY, innerW, smallRowH);
-        ctx.fillStyle = "#f5b720";
-        ctx.fillRect(colX(bestIdx), payableY, colW, smallRowH);
         ctx.textAlign = "left";
         ctx.font = `800 17px ${fontFamily}`;
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#0b2447";
         ctx.fillText("Payable Amount", labelX, payableY + smallRowH / 2);
         ctx.textAlign = "center";
         calc.insurers.forEach((ins, i) => {
-          ctx.fillStyle = i === bestIdx ? "#061d3f" : "#ffffff";
+          ctx.fillStyle = "#0b2447";
           ctx.fillText(formatINR(ins.payable), colX(i) + colW / 2, payableY + smallRowH / 2 + 0.5, colW - 8);
         });
 
