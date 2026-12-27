@@ -1294,6 +1294,273 @@
     }
 
     /* Responsive Mobile Layout */
+    /* Premium application shell refresh */
+    :root {
+      --shell-bg: #edf1f7;
+      --panel-bg: #ffffff;
+      --panel-subtle: #f7f9fc;
+      --border: #e3e8f0;
+      --border-strong: #ced6e2;
+      --ink: #172033;
+      --ink-muted: #64748b;
+      --ink-soft: #94a3b8;
+      --accent: #173b63;
+      --accent-hover: #204e78;
+      --teal: #087d86;
+      --gold: #efb93f;
+    }
+
+    html, body {
+      background:
+        radial-gradient(circle at 84% 8%, rgba(14, 116, 144, 0.08), transparent 28rem),
+        var(--shell-bg);
+    }
+
+    .app-topbar {
+      height: 68px;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.72);
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.07);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      box-shadow: 0 8px 18px rgba(23, 59, 99, 0.22);
+    }
+
+    .app-title {
+      font-size: 16px;
+      letter-spacing: -0.025em;
+    }
+
+    .engine-badge {
+      border-radius: 7px;
+      background: #f1f7f8;
+      padding: 5px 9px;
+    }
+
+    .topbar-actions {
+      gap: 7px;
+    }
+
+    .topbar-actions .btn,
+    .scale-select {
+      height: 36px;
+      border-radius: 9px;
+    }
+
+    .topbar-actions .btn-secondary,
+    .scale-select {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .topbar-actions .btn-gold {
+      box-shadow: 0 7px 16px rgba(239, 185, 63, 0.26);
+    }
+
+    .workspace {
+      grid-template-columns: 410px 1fr;
+      height: calc(100vh - 68px);
+    }
+
+    .editor-panel {
+      padding: 18px 18px 40px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(8, 145, 178, 0.055), transparent 22rem),
+        #fdfefe;
+      border-right-color: #dde5ef;
+    }
+
+    .editor-panel::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .editor-panel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .editor-panel::-webkit-scrollbar-thumb {
+      background: #d9e1ec;
+      border: 2px solid #fdfefe;
+    }
+
+    .section {
+      border-color: #e1e7ef;
+      border-radius: 16px;
+      background: #ffffff;
+      margin-bottom: 12px;
+      box-shadow: 0 5px 18px rgba(15, 23, 42, 0.045);
+    }
+
+    .section.open {
+      border-color: #d2dce8;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.065);
+    }
+
+    .section-header {
+      min-height: 48px;
+      padding: 12px 15px;
+      background: #ffffff;
+      font-size: 13.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .section.open .section-header {
+      background: linear-gradient(90deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .section-body {
+      padding: 15px;
+      background: #ffffff;
+    }
+
+    .section-tag {
+      border-radius: 6px;
+      padding: 3px 7px;
+      background: #edf7f7;
+    }
+
+    .field-grid {
+      gap: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      color: #526176;
+      font-size: 11.5px;
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field textarea,
+    .field select {
+      min-height: 38px;
+      border-radius: 9px;
+      border-color: #d8e0ea;
+      background: #fbfcfe;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+    }
+
+    .field input[type="text"]:hover,
+    .field input[type="number"]:hover,
+    .field textarea:hover,
+    .field select:hover {
+      border-color: #bcc8d8;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      background: #ffffff;
+      border-color: #087d86;
+      box-shadow: 0 0 0 4px rgba(8, 125, 134, 0.11);
+    }
+
+    .seg-toggle {
+      background: #eef2f7;
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .seg-btn {
+      border-radius: 7px;
+    }
+
+    .seg-btn.active {
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .insurer-tabs {
+      gap: 7px;
+      margin: 4px 0 14px;
+    }
+
+    .ins-tab {
+      min-height: 32px;
+      border-radius: 9px;
+      border-color: #dce3ed;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .ins-tab.active {
+      background: #173b63;
+      box-shadow: 0 5px 12px rgba(23, 59, 99, 0.22);
+    }
+
+    .insurer-summary-box {
+      border-radius: 13px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #173b63 0%, #087d86 100%);
+      box-shadow: 0 9px 20px rgba(23, 59, 99, 0.16);
+    }
+
+    .addon-cfg-row {
+      border-radius: 11px;
+      background: #fafbfd;
+      border-color: #e3e8ef;
+    }
+
+    .gst-stats-strip {
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .gst-stat {
+      border-radius: 10px;
+      background: #fafbfd;
+    }
+
+    .preview-panel {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.95), rgba(227, 234, 243, 0.72) 46%, rgba(219, 228, 239, 0.95) 100%);
+    }
+
+    .preview-toolbar {
+      height: 54px;
+      padding: 0 22px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom-color: rgba(203, 213, 225, 0.78);
+    }
+
+    .preview-meta > span:first-child {
+      color: #243247;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .preview-dim {
+      border: 1px solid #dfe5ed;
+      background: #ffffff;
+      border-radius: 7px;
+    }
+
+    .preview-controls .btn {
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .preview-scroll {
+      padding: 28px 24px 44px;
+    }
+
+    .card-scale-frame {
+      border-radius: 8px;
+      box-shadow:
+        0 30px 70px rgba(30, 41, 59, 0.19),
+        0 8px 22px rgba(30, 41, 59, 0.1),
+        0 0 0 1px rgba(203, 213, 225, 0.8);
+    }
+
     @media (max-width: 980px) {
       .workspace {
         grid-template-columns: 1fr;
