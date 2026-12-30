@@ -1853,7 +1853,9 @@
     }
 
     .qc-row-addon {
-      min-height: 24px;
+      min-height: 30px;
+      height: 30px;
+      flex: 0 0 30px;
       border-bottom-color: #edf0f4;
     }
 
@@ -3497,11 +3499,11 @@
         ctx.stroke();
 
         const innerX = tx, innerW = tw;
-        const padX = 10;
+        const padX = 8;
         const gridW = innerW - padX * 2;
         const n = calc.insurers.length;
-        const labelW = gridW * 0.27;
-        const colW = (gridW - labelW) / n;
+        const labelW = Math.min(190, gridW * 0.29);
+        const colW = n > 0 ? (gridW - labelW) / n : gridW - labelW;
         const bestIdx = calc.bestIndex;
         const colX = (i) => innerX + padX + labelW + i * colW;
         const labelX = innerX + padX + 20;
@@ -3509,15 +3511,15 @@
 
         // Vertical row coordinates inside table card
         const hdrTop = ty + 28, hdrH = 54;
-        const idvY = hdrTop + hdrH + 10, idvH = 60;
-        const comprehensiveY = idvY + idvH, comprehensiveH = 44;
-        const addHdrY = comprehensiveY + comprehensiveH, addHdrH = enabledAddons.length ? 44 : 0;
-        const comboH = 78, smallRowH = 55;
+        const idvY = hdrTop + hdrH + 8, idvH = 48;
+        const comprehensiveY = idvY + idvH, comprehensiveH = 38;
+        const addHdrY = comprehensiveY + comprehensiveH, addHdrH = enabledAddons.length ? 34 : 0;
+        const addonRowH = enabledAddons.length ? 30 : 0;
+        const comboH = 50, smallRowH = 38;
         const payableY = ty + th - smallRowH;
         const cashbackY = payableY - smallRowH;
         const comboY = cashbackY - comboH;
-        const availAddonsH = comboY - (addHdrY + addHdrH);
-        const addonRowH = enabledAddons.length ? availAddonsH / enabledAddons.length : 0;
+        const availAddonsH = enabledAddons.length ? enabledAddons.length * addonRowH : 0;
 
         // Header pills & Best price badge
         calc.insurers.forEach((ins, i) => {
@@ -3589,7 +3591,21 @@
         ctx.font = `800 18px ${fontFamily}`;
         ctx.fillStyle = "#1a2d45";
         calc.insurers.forEach((ins, i) => {
-          ctx.fillText("✓", colX(i) + colW / 2, comprehensiveY + comprehensiveH / 2 + 0.5, colW - 8);
+          const cx = colX(i) + colW / 2;
+          const cy = comprehensiveY + comprehensiveH / 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+          ctx.fillStyle = "#16807a";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(cx - 4.5, cy);
+          ctx.lineTo(cx - 1.2, cy + 4);
+          ctx.lineTo(cx + 5.5, cy - 5);
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.stroke();
         });
 
         // Add-ons Header (edge-to-edge)
@@ -3624,9 +3640,22 @@
 
             ctx.textAlign = "center";
             ctx.font = `500 18px ${fontFamily}`;
-            ctx.fillStyle = "#1a2d45";
             calc.insurers.forEach((ins, i) => {
-              ctx.fillText("✓", colX(i) + colW / 2, ry + addonRowH / 2 + 0.5, colW - 8);
+              const cx = colX(i) + colW / 2;
+              const cy = ry + addonRowH / 2;
+              ctx.beginPath();
+              ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+              ctx.fillStyle = i === bestIdx ? "#16807a" : "#6baea8";
+              ctx.fill();
+              ctx.beginPath();
+              ctx.moveTo(cx - 4, cy);
+              ctx.lineTo(cx - 1, cy + 3.5);
+              ctx.lineTo(cx + 5, cy - 4.5);
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 1.8;
+              ctx.lineCap = "round";
+              ctx.lineJoin = "round";
+              ctx.stroke();
             });
           });
         }
