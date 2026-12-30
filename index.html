@@ -2312,7 +2312,6 @@
                     <div class="qc-reg-pill" id="qcRegPill">KA01AB1234</div>
                   </div>
                 </div>
-                <div class="qc-hero-note" id="qcNcbNote"></div>
               </div>
 
               <!-- Comparison Table -->
@@ -2392,7 +2391,7 @@
         autoDaysLeft: true,
         ncbPercent: 25,
         ncbSavingsOverride: "",
-        ncbNote: "*25% NCB is subject to no claim in your current policy and confirmation by your present insurer.",
+        ncbNote: "",
         autoNcbNote: true
       },
       pricing: {
@@ -3107,11 +3106,7 @@
     }
 
     function getEffectiveNcbNote() {
-      if (state.customer.autoNcbNote) {
-        const pct = Number(state.customer.ncbPercent) || 0;
-        return `*${pct}% NCB is subject to no claim in your current policy and confirmation by your present insurer.`;
-      }
-      return state.customer.ncbNote;
+      return "";
     }
 
     function getEffectiveCta() {
@@ -3152,7 +3147,6 @@
       document.getElementById("qcCustomerName").textContent = state.customer.name;
       document.getElementById("qcVehicleName").textContent = state.customer.vehicle;
       document.getElementById("qcRegPill").textContent = state.customer.regNumber;
-      document.getElementById("qcNcbNote").textContent = getEffectiveNcbNote();
 
       // Comparison Table
       const table = document.getElementById("qcGridTable");
@@ -3466,11 +3460,6 @@
         ctx.textBaseline = "middle";
         ctx.fillText(regText, hx + 43 + regW / 2, hy + 129);
 
-        // Hero footnote
-        ctx.font = `500 13.5px ${fontFamily}`;
-        ctx.fillStyle = "#68758a";
-        ctx.fillText(getEffectiveNcbNote(), hx + 26, hy + 150, hw - 52);
-
         roundRectPath(ctx, hx + 26, hy + 168, hw - 52, 24, 6);
         ctx.fillStyle = "#f7fafb";
         ctx.fill();
@@ -3512,7 +3501,7 @@
         // Vertical row coordinates inside table card
         const hdrTop = ty + 28, hdrH = 54;
         const idvY = hdrTop + hdrH + 8, idvH = 48;
-        const comprehensiveY = idvY + idvH, comprehensiveH = 38;
+        const comprehensiveY = idvY + idvH, comprehensiveH = 46;
         const addHdrY = comprehensiveY + comprehensiveH, addHdrH = enabledAddons.length ? 34 : 0;
         const addonRowH = enabledAddons.length ? 30 : 0;
         const comboH = 50, smallRowH = 38;
@@ -3586,7 +3575,8 @@
         ctx.textAlign = "left";
         ctx.font = `800 17px ${fontFamily}`;
         ctx.fillStyle = "#0b2447";
-        ctx.fillText("Comprehensive Premium", labelX, comprehensiveY + comprehensiveH / 2);
+        ctx.fillText("Comprehensive", labelX, comprehensiveY + comprehensiveH / 2 - 8);
+        ctx.fillText("Premium", labelX, comprehensiveY + comprehensiveH / 2 + 10);
         ctx.textAlign = "center";
         ctx.font = `800 18px ${fontFamily}`;
         ctx.fillStyle = "#1a2d45";
