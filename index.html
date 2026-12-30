@@ -2672,7 +2672,7 @@
     function refreshLogoImages() {
       const img = new Image();
       img.onload = () => { defaultLogoImg = img; };
-      img.src = "RK INSURANCE LOGO.jpeg";
+      img.src = "RK INSURANCE LOGO.jpg";
       customLogoImg = null;
     }
 
@@ -3135,7 +3135,7 @@
     function renderPreview() {
       // Logo
       const logoWrap = document.getElementById("qcLogoWrap");
-      logoWrap.innerHTML = `<img class="qc-logo-img" src="RK INSURANCE LOGO.jpeg" alt="RK INSURANCE logo" />`;
+      logoWrap.innerHTML = `<img class="qc-logo-img" src="RK INSURANCE LOGO.jpg" alt="RK INSURANCE logo" />`;
 
       document.getElementById("qcDocTitle").textContent = state.brand.title;
       document.getElementById("qcQuoteMeta").textContent = "";
@@ -3358,7 +3358,7 @@
               const i = new Image();
               i.onload = () => resolve(i);
               i.onerror = () => resolve(defaultLogoImg);
-              i.src = "RK INSURANCE LOGO.jpeg";
+              i.src = "RK INSURANCE LOGO.jpg";
         });
         const companyLogoImages = await Promise.all(calc.insurers.map(ins => ins.logoPath ? new Promise(resolve => {
           const i = new Image();
