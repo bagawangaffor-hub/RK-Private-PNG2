@@ -1649,24 +1649,36 @@
 
     .qc-customer-name {
       color: var(--q-navy);
-      font-size: 28px;
-      letter-spacing: -0.02em;
+      font-size: 30px;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      line-height: 1.08;
+      padding-left: 14px;
+      border-left: 5px solid var(--q-accent);
     }
 
     .qc-vehicle-name {
       color: var(--q-blue);
-      font-size: 16px;
-      margin-top: 3px;
+      font-size: 17px;
+      margin-top: 8px;
+      padding: 7px 12px;
+      width: fit-content;
+      max-width: 100%;
+      border-radius: 7px;
+      background: #edf5f5;
+      border: 1px solid #c9dfdd;
     }
 
     .qc-reg-pill {
-      background: #edf5f5;
-      border: 1px solid #bfdad8;
-      color: var(--q-navy);
-      font-size: 13px;
-      padding: 5px 14px;
-      margin-top: 7px;
-      border-radius: 999px;
+      background: var(--q-navy);
+      border: 1px solid var(--q-navy);
+      color: #ffffff;
+      font-size: 14px;
+      padding: 7px 16px;
+      margin-top: 9px;
+      border-radius: 7px;
+      letter-spacing: 0.055em;
+      box-shadow: 0 5px 12px rgba(16, 37, 63, 0.14);
     }
 
     .qc-hero-metrics {
@@ -2296,13 +2308,6 @@
                     <div class="qc-customer-name" id="qcCustomerName">Ravi Kumar</div>
                     <div class="qc-vehicle-name" id="qcVehicleName">Hyundai Creta 1.5 SX</div>
                     <div class="qc-reg-pill" id="qcRegPill">KA01AB1234</div>
-                  </div>
-                  <div class="qc-hero-metrics">
-                    <div class="qc-metric-box qc-metric-expires">
-                      <div class="qc-metric-label">Expires</div>
-                      <div class="qc-metric-val-date" id="qcExpiryDate">19 Dec 2026</div>
-                      <div class="qc-metric-sub" id="qcDaysLeft">25 days left</div>
-                    </div>
                   </div>
                 </div>
                 <div class="qc-hero-note" id="qcNcbNote"></div>
@@ -3145,8 +3150,6 @@
       document.getElementById("qcCustomerName").textContent = state.customer.name;
       document.getElementById("qcVehicleName").textContent = state.customer.vehicle;
       document.getElementById("qcRegPill").textContent = state.customer.regNumber;
-      document.getElementById("qcExpiryDate").textContent = state.customer.expiryDate;
-      document.getElementById("qcDaysLeft").textContent = calc.daysLeftText;
       document.getElementById("qcNcbNote").textContent = getEffectiveNcbNote();
 
       // Comparison Table
@@ -3430,52 +3433,36 @@
         // Customer details
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        ctx.font = `800 34px ${fontFamily}`;
+        ctx.font = `800 32px ${fontFamily}`;
         ctx.fillStyle = "#10253f";
-        ctx.fillText(state.customer.name, hx + 26, hy + 23);
+        ctx.fillStyle = "#dcaa3d";
+        ctx.fillRect(hx + 26, hy + 23, 5, 38);
+        ctx.fillStyle = "#10253f";
+        ctx.fillText(state.customer.name.toUpperCase(), hx + 43, hy + 23, hw - 86);
 
-        ctx.font = `600 20px ${fontFamily}`;
+        roundRectPath(ctx, hx + 43, hy + 70, hw - 86, 34, 7);
+        ctx.fillStyle = "#edf5f5";
+        ctx.fill();
+        ctx.strokeStyle = "#bfdad8";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.font = `700 18px ${fontFamily}`;
         ctx.fillStyle = "#2f6688";
-        ctx.fillText(state.customer.vehicle, hx + 26, hy + 67);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(state.customer.vehicle, hx + 55, hy + 87, hw - 110);
 
         // Reg pill
         ctx.font = `800 16.5px ${fontFamily}`;
         const regText = state.customer.regNumber;
         const regW = Math.max(130, ctx.measureText(regText).width + 36);
-        roundRectPath(ctx, hx + 26, hy + 100, regW, 32, 16);
-        ctx.fillStyle = "#edf5f5";
-        ctx.fill();
-        ctx.strokeStyle = "#bfdad8";
-        ctx.stroke();
+        roundRectPath(ctx, hx + 43, hy + 112, regW, 34, 7);
         ctx.fillStyle = "#10253f";
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(regText, hx + 26 + regW / 2, hy + 116);
-
-        // Right metric boxes inside hero
-        const ncbW = 146, expW = 170, boxH = 98, boxY = hy + 24;
-        const ncbX = hx + hw - 26 - ncbW;
-        const expX = ncbX - 12 - expW;
-
-        // Expires box
-        roundRectPath(ctx, expX, boxY, expW, boxH, 14);
-        ctx.fillStyle = "#f7f9fc";
-        ctx.fill();
-        ctx.strokeStyle = "#dde5ef";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.textAlign = "left";
-        ctx.textBaseline = "top";
-        ctx.font = `500 13.5px ${fontFamily}`;
-        ctx.fillStyle = "#68758a";
-        ctx.fillText("Expires", expX + 18, boxY + 14);
-        ctx.font = `800 23px ${fontFamily}`;
-        ctx.fillStyle = "#10253f";
-        ctx.fillText(state.customer.expiryDate, expX + 18, boxY + 36);
-        ctx.font = `700 14px ${fontFamily}`;
-        ctx.fillStyle = "#dcaa3d";
-        ctx.fillText(calc.daysLeftText, expX + 18, boxY + 67);
+        ctx.fillText(regText, hx + 43 + regW / 2, hy + 129);
 
         // Hero footnote
         ctx.font = `500 13.5px ${fontFamily}`;
