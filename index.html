@@ -1631,7 +1631,7 @@
     .qc-body {
       display: grid;
       grid-template-columns: 1.35fr 0.9fr;
-      grid-template-rows: auto 1fr auto auto;
+      grid-template-rows: auto 1fr auto;
       gap: 12px;
       padding: 14px 24px 12px;
       background:
@@ -2039,13 +2039,10 @@
       box-shadow: 0 8px 18px rgba(15, 41, 66, 0.07);
     }
 
-    .qc-usp-banner img {
-      width: 100%;
-      height: auto;
-      max-width: 100%;
-      display: block;
-      object-fit: contain;
-      border-radius: 10px;
+    .qc-usp-banner {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
     }
 
     .qc-usp-header {
@@ -2142,7 +2139,7 @@
 
     .qc-cta {
       grid-column: 1 / -1;
-      grid-row: 4;
+      grid-row: 3;
       min-height: 72px;
       border: 1px solid #cfad49;
       border-radius: 10px;
@@ -2204,7 +2201,7 @@
       .qc-callouts,
       .qc-cta,
       .qc-usp-banner {
-        grid-column: 1;
+        grid-column: 2;
       }
 
       .qc-table-card { grid-row: 2; }
@@ -2505,11 +2502,19 @@
               <div class="qc-callouts">
                 <div class="qc-callout qc-callout-amber" id="qcCalloutLeft"></div>
                 <div class="qc-callout qc-callout-green" id="qcCalloutRight"></div>
+                <section class="qc-usp-banner" aria-label="Why choose us">
+                  <div class="qc-usp-header">WHY CHOOSE US? <span>(OUR USP)</span></div>
+                  <div class="qc-usp-grid">
+                    <article class="qc-usp-card"><span class="qc-usp-no">1</span><span class="qc-usp-icon">✦</span><strong>100% CASHLESS<br/>GARAGE</strong></article>
+                    <article class="qc-usp-card"><span class="qc-usp-no">2</span><span class="qc-usp-icon">◆</span><strong>HELP YOU AT<br/>TIME CLAIM</strong></article>
+                    <article class="qc-usp-card"><span class="qc-usp-no">3</span><span class="qc-usp-icon">☎</span><strong>ONE CONTACT NUMBER FOR ALL YOUR VEHICLE'S &amp; HEALTH INSURANCE RENEWAL</strong></article>
+                    <article class="qc-usp-card"><span class="qc-usp-no">4</span><span class="qc-usp-icon">★</span><strong>TIED UP COMPANIES WITH CLAIM RATIO SETTLED 98%</strong></article>
+                    <article class="qc-usp-card"><span class="qc-usp-no">5</span><span class="qc-usp-icon">⌂</span><strong>SMALL DAMAGES REPAIRED OVERNIGHT WITH FREE PICK-UP &amp; DROP</strong></article>
+                    <article class="qc-usp-card"><span class="qc-usp-no">6</span><span class="qc-usp-icon">↻</span><strong>NCB WILL CONTINUE EVEN FOR NEW CAR</strong></article>
+                  </div>
+                  <div class="qc-usp-footer">BEST CLAIM SETTLEMENT IN THE INDUSTRY.</div>
+                </section>
               </div>
-
-              <section class="qc-usp-banner" aria-label="Why choose us">
-                <img src="assets/why-choose-us.jpeg" alt="Why choose us" />
-              </section>
 
               <!-- Gold CTA Banner -->
               <div class="qc-cta">
@@ -3963,31 +3968,73 @@
         ctx.fillText("●  WHATSAPP SUPPORT", supportX + supportW / 2, cashlessY + cashlessCardH - 22);
 
 
-        // 6. Full-width Why Choose Us banner
-        const uspImage = await new Promise(resolve => {
-          const i = new Image();
-          i.crossOrigin = "anonymous";
-          i.onload = () => resolve(i);
-          i.onerror = () => resolve(null);
-          i.src = "assets/why-choose-us.jpeg";
-        });
-        const uspY = ty + th + 16;
-        let uspH = 0;
-        if (uspImage) {
-          uspH = Math.round(fullTw * (uspImage.height / uspImage.width));
-          roundRectPath(ctx, tx, uspY, fullTw, uspH, 12);
-          ctx.save();
-          ctx.clip();
-          ctx.drawImage(uspImage, tx, uspY, fullTw, uspH);
-          ctx.restore();
-          ctx.strokeStyle = "#D4AF37";
-          ctx.lineWidth = 1.5;
-          roundRectPath(ctx, tx, uspY, fullTw, uspH, 12);
+        // 6. Right-column USP 2x3 grid
+        const uspY = supportY + 204;
+        const uspH = ty + th - uspY;
+        roundRectPath(ctx, supportX, uspY, supportW, uspH, 12);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fill();
+        ctx.strokeStyle = "#D4AF37";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = "#0F2942";
+        ctx.fillRect(supportX, uspY, supportW, 34);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `800 11px ${fontFamily}`;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("WHY CHOOSE US? (OUR USP)", supportX + supportW / 2, uspY + 17);
+
+        const uspItems = [
+          "100% CASHLESS GARAGE",
+          "HELP YOU AT TIME CLAIM",
+          "ONE CONTACT NUMBER FOR ALL VEHICLE'S & HEALTH INSURANCE RENEWAL",
+          "TIED UP COMPANIES WITH CLAIM RATIO SETTLED 98%",
+          "SMALL DAMAGES REPAIRED OVERNIGHT WITH FREE PICK-UP & DROP",
+          "NCB WILL CONTINUE EVEN FOR NEW CAR"
+        ];
+        const uspGridY = uspY + 44;
+        const uspFooterH = 28;
+        const uspGridH = uspH - 44 - uspFooterH;
+        const uspCellW = (supportW - 24) / 2;
+        const uspCellH = (uspGridH - 18) / 3;
+        uspItems.forEach((text, i) => {
+          const row = Math.floor(i / 2);
+          const col = i % 2;
+          const x = supportX + 8 + col * (uspCellW + 8);
+          const y = uspGridY + row * (uspCellH + 6);
+          roundRectPath(ctx, x, y, uspCellW, uspCellH, 7);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.strokeStyle = "#edf1f5";
           ctx.stroke();
-        }
+          ctx.beginPath();
+          ctx.arc(x + 13, y + 13, 9, 0, Math.PI * 2);
+          ctx.fillStyle = "#F0C040";
+          ctx.fill();
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = `900 8.5px ${fontFamily}`;
+          ctx.fillStyle = "#10253f";
+          ctx.fillText(String(i + 1), x + 13, y + 13);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.font = `800 8px ${fontFamily}`;
+          ctx.fillStyle = "#10253f";
+          wrapLines(ctx, text, uspCellW - 32).slice(0, 4).forEach((line, li) => {
+            ctx.fillText(line, x + 28, y + 7 + li * 9.5);
+          });
+        });
+        ctx.fillStyle = "#0F2942";
+        ctx.fillRect(supportX, uspY + uspH - uspFooterH, supportW, uspFooterH);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `900 8.5px ${fontFamily}`;
+        ctx.fillStyle = "#F0C040";
+        ctx.fillText("BEST CLAIM SETTLEMENT IN THE INDUSTRY.", supportX + supportW / 2, uspY + uspH - uspFooterH / 2);
 
         // 7. Full-width premium CTA
-        const ctaY = uspY + uspH + 16, ctaH = 94;
+        const ctaY = ty + th + 16, ctaH = 94;
         roundRectPath(ctx, tx, ctaY, fullTw, ctaH, 12);
         const ctaGradient = ctx.createLinearGradient(tx, ctaY, tx + fullTw, ctaY);
         ctaGradient.addColorStop(0, "#fff7e3");
