@@ -3807,6 +3807,7 @@
         ctx.fillStyle = "#f9fbfd";
         ctx.fillRect(innerX, comprehensiveY, innerW, comprehensiveH);
         ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
         ctx.font = `800 17px ${fontFamily}`;
         ctx.fillStyle = "#0b2447";
         ctx.fillText("Comprehensive", labelX, comprehensiveY + comprehensiveH / 2 - 8);
@@ -3858,9 +3859,10 @@
               ctx.fillRect(innerX, ry, innerW, 1);
             }
             ctx.textAlign = "left";
-            ctx.font = `800 17.5px ${fontFamily}`;
+            ctx.textBaseline = "middle";
+            ctx.font = `800 14.5px ${fontFamily}`;
             ctx.fillStyle = "#0b2447";
-            ctx.fillText(addon.label, labelX, ry + addonRowH / 2 - 11, labelW - 22);
+            ctx.fillText(addon.label, labelX, ry + addonRowH / 2, labelW - 22);
 
             ctx.textAlign = "center";
             ctx.font = `500 18px ${fontFamily}`;
@@ -3969,69 +3971,143 @@
 
 
         // 6. Right-column USP 2x3 grid
+        // 6. Right-column USP 2x3 grid (Premium Match)
         const uspY = supportY + 204;
         const uspH = ty + th - uspY;
-        roundRectPath(ctx, supportX, uspY, supportW, uspH, 12);
+
+        // Outer card with gold border & subtle shadow
+        ctx.save();
+        ctx.shadowColor = "rgba(15, 41, 66, 0.08)";
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 4;
+        roundRectPath(ctx, supportX, uspY, supportW, uspH, 14);
         ctx.fillStyle = "#F8FAFC";
         ctx.fill();
+        ctx.restore();
         ctx.strokeStyle = "#D4AF37";
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.6;
+        roundRectPath(ctx, supportX, uspY, supportW, uspH, 14);
         ctx.stroke();
+
+        // Clipped header & footer ribbons
+        ctx.save();
+        roundRectPath(ctx, supportX, uspY, supportW, uspH, 14);
+        ctx.clip();
+
+        // Header ribbon
+        const uspHeaderH = 38;
         ctx.fillStyle = "#0F2942";
-        ctx.fillRect(supportX, uspY, supportW, 34);
+        ctx.fillRect(supportX, uspY, supportW, uspHeaderH);
+        ctx.fillStyle = "#D4AF37";
+        ctx.fillRect(supportX, uspY + uspHeaderH - 2, supportW, 2);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = `800 11px ${fontFamily}`;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText("WHY CHOOSE US? (OUR USP)", supportX + supportW / 2, uspY + 17);
+        ctx.font = `800 11.5px ${fontFamily}`;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText("WHY CHOOSE US? (OUR USP)", supportX + supportW / 2, uspY + uspHeaderH / 2 - 0.5);
 
+        // Footer ribbon
+        const uspFooterH = 30;
+        const uspFooterY = uspY + uspH - uspFooterH;
+        ctx.fillStyle = "#0F2942";
+        ctx.fillRect(supportX, uspFooterY, supportW, uspFooterH);
+        ctx.fillStyle = "#D4AF37";
+        ctx.fillRect(supportX, uspFooterY, supportW, 2);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `900 8.8px ${fontFamily}`;
+        ctx.fillStyle = "#F0C040";
+        ctx.fillText("BEST CLAIM SETTLEMENT IN THE INDUSTRY.", supportX + supportW / 2, uspFooterY + uspFooterH / 2 + 0.5);
+        ctx.restore();
+
+        // 2x3 USP Cards
         const uspItems = [
-          "100% CASHLESS GARAGE",
-          "HELP YOU AT TIME CLAIM",
-          "ONE CONTACT NUMBER FOR ALL VEHICLE'S & HEALTH INSURANCE RENEWAL",
-          "TIED UP COMPANIES WITH CLAIM RATIO SETTLED 98%",
-          "SMALL DAMAGES REPAIRED OVERNIGHT WITH FREE PICK-UP & DROP",
-          "NCB WILL CONTINUE EVEN FOR NEW CAR"
+          { icon: "🏠", text: "100% CASHLESS\nGARAGE" },
+          { icon: "🛡️", text: "HELP YOU AT\nTIME CLAIM" },
+          { icon: "📞", text: "ONE CONTACT NUMBER FOR ALL YOUR VEHICLE'S & HEALTH INSURANCE RENEWAL" },
+          { icon: "98%", text: "TIED UP COMPANIES WITH CLAIM RATIO SETTLED 98%" },
+          { icon: "🔧", text: "SMALL DAMAGES REPAIRED OVERNIGHT WITH FREE PICK-UP & DROP" },
+          { icon: "NCB", text: "NCB WILL CONTINUE\nEVEN FOR NEW CAR" }
         ];
-        const uspGridY = uspY + 44;
-        const uspFooterH = 28;
-        const uspGridH = uspH - 44 - uspFooterH;
-        const uspCellW = (supportW - 24) / 2;
-        const uspCellH = (uspGridH - 18) / 3;
-        uspItems.forEach((text, i) => {
+
+        const uspPadX = 10;
+        const uspGapX = 9;
+        const uspGapY = 9;
+        const uspGridY = uspY + uspHeaderH + 10;
+        const uspGridH = uspFooterY - uspGridY - 10;
+        const uspCellW = (supportW - uspPadX * 2 - uspGapX) / 2;
+        const uspCellH = (uspGridH - uspGapY * 2) / 3;
+
+        uspItems.forEach((item, i) => {
           const row = Math.floor(i / 2);
           const col = i % 2;
-          const x = supportX + 8 + col * (uspCellW + 8);
-          const y = uspGridY + row * (uspCellH + 6);
-          roundRectPath(ctx, x, y, uspCellW, uspCellH, 7);
-          ctx.fillStyle = "#ffffff";
+          const x = supportX + uspPadX + col * (uspCellW + uspGapX);
+          const y = uspGridY + row * (uspCellH + uspGapY);
+
+          // Card background + soft drop shadow
+          ctx.save();
+          ctx.shadowColor = "rgba(15, 41, 66, 0.08)";
+          ctx.shadowBlur = 8;
+          ctx.shadowOffsetY = 2;
+          roundRectPath(ctx, x, y, uspCellW, uspCellH, 10);
+          ctx.fillStyle = "#FFFFFF";
           ctx.fill();
-          ctx.strokeStyle = "#edf1f5";
+          ctx.restore();
+          ctx.strokeStyle = "#E6ECF2";
+          ctx.lineWidth = 1;
+          roundRectPath(ctx, x, y, uspCellW, uspCellH, 10);
           ctx.stroke();
+
+          // Gold number badge (top-left corner)
+          const badgeR = 8.5;
+          const bx = x + 13;
+          const by = y + 13;
           ctx.beginPath();
-          ctx.arc(x + 13, y + 13, 9, 0, Math.PI * 2);
+          ctx.arc(bx, by, badgeR, 0, Math.PI * 2);
           ctx.fillStyle = "#F0C040";
           ctx.fill();
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.font = `900 8.5px ${fontFamily}`;
-          ctx.fillStyle = "#10253f";
-          ctx.fillText(String(i + 1), x + 13, y + 13);
-          ctx.textAlign = "left";
+          ctx.fillStyle = "#0F2942";
+          ctx.fillText(String(i + 1), bx, by + 0.5);
+
+          // Centered gold circular icon badge
+          const iconR = 17;
+          const ix = x + uspCellW / 2;
+          const iy = y + 29;
+          const grad = ctx.createRadialGradient(ix - 4, iy - 4, 2, ix, iy, iconR);
+          grad.addColorStop(0, "#FFE58F");
+          grad.addColorStop(1, "#D4AF37");
+          ctx.beginPath();
+          ctx.arc(ix, iy, iconR, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.strokeStyle = "#0F2942";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Icon / Badge text inside gold circle
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#0F2942";
+          const isShortText = item.icon === "98%" || item.icon === "NCB";
+          ctx.font = isShortText ? `900 9.5px ${fontFamily}` : `700 14px ${fontFamily}`;
+          ctx.fillText(item.icon, ix, iy + 0.5);
+
+          // Centered bold uppercase label
+          ctx.textAlign = "center";
           ctx.textBaseline = "top";
-          ctx.font = `800 8px ${fontFamily}`;
-          ctx.fillStyle = "#10253f";
-          wrapLines(ctx, text, uspCellW - 32).slice(0, 4).forEach((line, li) => {
-            ctx.fillText(line, x + 28, y + 7 + li * 9.5);
+          ctx.fillStyle = "#0F2942";
+          const isLong = item.text.length > 35;
+          ctx.font = `800 ${isLong ? 6.8 : 7.8}px ${fontFamily}`;
+          const lineH = isLong ? 8.5 : 10;
+          const rawLines = item.text.split("\n").flatMap(part => wrapLines(ctx, part, uspCellW - 14));
+          const textStartY = y + 52;
+          rawLines.slice(0, 4).forEach((line, li) => {
+            ctx.fillText(line, x + uspCellW / 2, textStartY + li * lineH);
           });
         });
-        ctx.fillStyle = "#0F2942";
-        ctx.fillRect(supportX, uspY + uspH - uspFooterH, supportW, uspFooterH);
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.font = `900 8.5px ${fontFamily}`;
-        ctx.fillStyle = "#F0C040";
-        ctx.fillText("BEST CLAIM SETTLEMENT IN THE INDUSTRY.", supportX + supportW / 2, uspY + uspH - uspFooterH / 2);
 
         // 7. Full-width premium CTA
         const ctaY = ty + th + 16, ctaH = 94;
