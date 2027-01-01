@@ -1631,7 +1631,7 @@
     .qc-body {
       display: grid;
       grid-template-columns: 1.35fr 0.9fr;
-      grid-template-rows: auto 1fr auto;
+      grid-template-rows: auto 1fr auto auto;
       gap: 12px;
       padding: 14px 24px 12px;
       background:
@@ -1663,7 +1663,6 @@
     .qc-car-banner {
       flex: 0 0 44%;
       width: 44%;
-      min-height: 118px;
       border-radius: 10px;
       background: linear-gradient(135deg, #10253f, #16807a);
       border: 1px solid rgba(212, 175, 55, 0.72);
@@ -1676,6 +1675,7 @@
     .qc-car-banner img {
       width: 100%;
       height: auto;
+      max-width: 100%;
       display: block;
       object-fit: contain;
       border-radius: 10px;
@@ -2022,7 +2022,29 @@
     .qc-usp img {
       width: 100%;
       height: auto;
+      max-width: 100%;
       display: block;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .qc-usp-banner {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      width: 100%;
+      border: 1.5px solid #D4AF37;
+      border-radius: 12px;
+      background: #F8FAFC;
+      overflow: visible;
+      box-shadow: 0 8px 18px rgba(15, 41, 66, 0.07);
+    }
+
+    .qc-usp-banner img {
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      display: block;
+      object-fit: contain;
       border-radius: 10px;
     }
 
@@ -2120,7 +2142,7 @@
 
     .qc-cta {
       grid-column: 1 / -1;
-      grid-row: 3;
+      grid-row: 4;
       min-height: 72px;
       border: 1px solid #cfad49;
       border-radius: 10px;
@@ -2180,13 +2202,15 @@
 
       .qc-table-card,
       .qc-callouts,
-      .qc-cta {
+      .qc-cta,
+      .qc-usp-banner {
         grid-column: 1;
       }
 
       .qc-table-card { grid-row: 2; }
       .qc-callouts { grid-row: 3; grid-template-columns: 1fr 1fr; }
-      .qc-cta { grid-row: 4; }
+      .qc-usp-banner { grid-row: 4; }
+      .qc-cta { grid-row: 5; }
     }
 
     @media (max-width: 980px) {
@@ -2481,10 +2505,11 @@
               <div class="qc-callouts">
                 <div class="qc-callout qc-callout-amber" id="qcCalloutLeft"></div>
                 <div class="qc-callout qc-callout-green" id="qcCalloutRight"></div>
-                <section class="qc-usp" aria-label="Why choose us">
-                  <img src="assets/why-choose-us.jpeg" alt="Why choose us" />
-                </section>
               </div>
+
+              <section class="qc-usp-banner" aria-label="Why choose us">
+                <img src="assets/why-choose-us.jpeg" alt="Why choose us" />
+              </section>
 
               <!-- Gold CTA Banner -->
               <div class="qc-cta">
@@ -3657,17 +3682,10 @@
         ctx.save();
         ctx.clip();
         if (carBannerImage) {
-          const srcRatio = carBannerImage.width / carBannerImage.height;
-          const dstRatio = bannerW / bannerH;
-          let sx = 0, sy = 0, sw = carBannerImage.width, sh = carBannerImage.height;
-          if (srcRatio > dstRatio) {
-            sw = carBannerImage.height * dstRatio;
-            sx = (carBannerImage.width - sw) / 2;
-          } else {
-            sh = carBannerImage.width / dstRatio;
-            sy = (carBannerImage.height - sh) / 2;
-          }
-          ctx.drawImage(carBannerImage, sx, sy, sw, sh, bannerX, bannerY, bannerW, bannerH);
+          const ratio = Math.min(bannerW / carBannerImage.width, bannerH / carBannerImage.height);
+          const lw = carBannerImage.width * ratio;
+          const lh = carBannerImage.height * ratio;
+          ctx.drawImage(carBannerImage, bannerX + (bannerW - lw) / 2, bannerY + (bannerH - lh) / 2, lw, lh);
         } else {
           const bannerGradient = ctx.createLinearGradient(bannerX, bannerY, bannerX + bannerW, bannerY + bannerH);
           bannerGradient.addColorStop(0, "#10253f");
@@ -3914,8 +3932,6 @@
         const cardGap = 10;
         const leftCardH = 92;
         const cashlessCardH = 92;
-        const uspY = supportY + leftCardH + cashlessCardH + cardGap * 2;
-        const uspH = ty + th - uspY;
 
         roundRectPath(ctx, supportX, supportY, supportW, leftCardH, 12);
         ctx.fillStyle = "#FFF9EC";
@@ -3946,39 +3962,32 @@
         ctx.font = `800 10px ${fontFamily}`;
         ctx.fillText("●  WHATSAPP SUPPORT", supportX + supportW / 2, cashlessY + cashlessCardH - 22);
 
-        roundRectPath(ctx, supportX, uspY, supportW, uspH, 12);
-        ctx.save();
-        ctx.clip();
+
+        // 6. Full-width Why Choose Us banner
         const uspImage = await new Promise(resolve => {
           const i = new Image();
+          i.crossOrigin = "anonymous";
           i.onload = () => resolve(i);
           i.onerror = () => resolve(null);
           i.src = "assets/why-choose-us.jpeg";
         });
+        const uspY = ty + th + 16;
+        let uspH = 0;
         if (uspImage) {
-          const srcRatio = uspImage.width / uspImage.height;
-          const dstRatio = supportW / uspH;
-          let sx = 0, sy = 0, sw = uspImage.width, sh = uspImage.height;
-          if (srcRatio > dstRatio) {
-            sw = uspImage.height * dstRatio;
-            sx = (uspImage.width - sw) / 2;
-          } else {
-            sh = uspImage.width / dstRatio;
-            sy = (uspImage.height - sh) / 2;
-          }
-          ctx.drawImage(uspImage, sx, sy, sw, sh, supportX, uspY, supportW, uspH);
-        } else {
-          ctx.fillStyle = "#F8FAFC";
-          ctx.fillRect(supportX, uspY, supportW, uspH);
+          uspH = Math.round(fullTw * (uspImage.height / uspImage.width));
+          roundRectPath(ctx, tx, uspY, fullTw, uspH, 12);
+          ctx.save();
+          ctx.clip();
+          ctx.drawImage(uspImage, tx, uspY, fullTw, uspH);
+          ctx.restore();
+          ctx.strokeStyle = "#D4AF37";
+          ctx.lineWidth = 1.5;
+          roundRectPath(ctx, tx, uspY, fullTw, uspH, 12);
+          ctx.stroke();
         }
-        ctx.restore();
-        ctx.strokeStyle = "#D4AF37";
-        ctx.lineWidth = 1.5;
-        roundRectPath(ctx, supportX, uspY, supportW, uspH, 12);
-        ctx.stroke();
 
-        // 6. Full-width premium CTA
-        const ctaY = ty + th + 16, ctaH = 94;
+        // 7. Full-width premium CTA
+        const ctaY = uspY + uspH + 16, ctaH = 94;
         roundRectPath(ctx, tx, ctaY, fullTw, ctaH, 12);
         const ctaGradient = ctx.createLinearGradient(tx, ctaY, tx + fullTw, ctaY);
         ctaGradient.addColorStop(0, "#fff7e3");
