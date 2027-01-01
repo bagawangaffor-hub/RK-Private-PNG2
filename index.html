@@ -1605,11 +1605,11 @@
       padding: 0 30px;
       border-bottom: 3px solid var(--q-accent);
       background:
-        linear-gradient(90deg, #ffffff 0 76%, rgba(22, 128, 122, 0.07) 76%);
+        linear-gradient(90deg, #FDFBF7 0%, #EAF4FC 100%);
     }
 
     .qc-doc-title {
-      color: var(--q-navy);
+      color: #3B287C;
       font-size: 26px;
       letter-spacing: 0.055em;
     }
@@ -1645,6 +1645,31 @@
     .qc-hero-top {
       gap: 14px;
       align-items: center;
+    }
+
+    .qc-customer-col {
+      flex: 0 0 58%;
+      width: 58%;
+    }
+
+    .qc-car-banner {
+      flex: 0 0 38%;
+      width: 38%;
+      min-height: 118px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10253f, #16807a);
+      border: 1px solid rgba(212, 175, 55, 0.72);
+      box-shadow: 0 8px 18px rgba(16, 37, 63, 0.12);
+    }
+
+    .qc-car-banner img {
+      width: 100%;
+      height: 118px;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 10px;
     }
 
     .qc-customer-name {
@@ -1952,16 +1977,120 @@
       border: 1px solid #bcdccf;
     }
 
-    .qc-callout::after {
-      content: "WHATSAPP SUPPORT";
-      display: inline-block;
-      margin-top: 12px;
-      padding: 5px 8px;
-      border: 1px solid #cfd6e0;
-      border-radius: 4px;
-      color: var(--q-navy);
-      font-size: 9px;
+    .qc-whatsapp-support {
+      width: fit-content;
+      min-height: 28px;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 7px;
+      background: #25D366;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 6px 9px;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.18);
+    }
+
+    .qc-usp {
+      border: 1.5px solid #D4AF37;
+      border-radius: 12px;
+      background: #F8FAFC;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(15, 41, 66, 0.07);
+    }
+
+    .qc-usp-header {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: #0F2942;
+      color: #ffffff;
+      border-bottom: 2px solid #D4AF37;
+      font-size: 11px;
       font-weight: 800;
+      letter-spacing: 0.045em;
+      text-align: center;
+    }
+
+    .qc-usp-header span {
+      color: #F0C040;
+      font-size: 9.5px;
+    }
+
+    .qc-usp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 9px;
+    }
+
+    .qc-usp-card {
+      min-height: 76px;
+      display: grid;
+      grid-template-columns: 24px 28px 1fr;
+      align-items: center;
+      gap: 5px;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 7px;
+      box-shadow: 0 2px 8px rgba(15, 41, 66, 0.08);
+      border: 1px solid #edf1f5;
+    }
+
+    .qc-usp-no {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #F0C040;
+      color: #10253f;
+      font-size: 10px;
+      font-weight: 900;
+      box-shadow: 0 2px 5px rgba(212, 175, 55, 0.24);
+    }
+
+    .qc-usp-icon {
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      background: #EAF4F2;
+      color: #16807A;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .qc-usp-card strong {
+      color: #10253f;
+      font-size: 8.5px;
+      line-height: 1.18;
+      text-transform: uppercase;
+    }
+
+    .qc-usp-footer {
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0F2942;
+      color: #F0C040;
+      font-size: 9.5px;
+      font-weight: 900;
+      text-align: center;
+      border-top: 2px solid #D4AF37;
+    }
+
+    .qc-callout::after {
+      content: "";
+      display: none;
     }
 
     .qc-cta {
@@ -2311,6 +2440,9 @@
                     <div class="qc-vehicle-name" id="qcVehicleName">Hyundai Creta 1.5 SX</div>
                     <div class="qc-reg-pill" id="qcRegPill">KA01AB1234</div>
                   </div>
+                  <div class="qc-car-banner">
+                    <img src="car-banner.jpeg" alt="Insurance coverage vehicle banner" />
+                  </div>
                 </div>
               </div>
 
@@ -2323,6 +2455,18 @@
               <div class="qc-callouts">
                 <div class="qc-callout qc-callout-amber" id="qcCalloutLeft"></div>
                 <div class="qc-callout qc-callout-green" id="qcCalloutRight"></div>
+                <section class="qc-usp" aria-label="Why choose us">
+                  <div class="qc-usp-header">WHY CHOOSE US? <span>(OUR USP)</span></div>
+                  <div class="qc-usp-grid">
+                    <article class="qc-usp-card"><span class="qc-usp-no">1</span><span class="qc-usp-icon">✦</span><strong>100% CASHLESS GARAGE</strong></article>
+                    <article class="qc-usp-card"><span class="qc-usp-no">2</span><span class="qc-usp-icon">◆</span><strong>HELP YOU AT TIME CLAIM</strong></article>
+                    <article class="qc-usp-card"><span class="qc-usp-no">3</span><span class="qc-usp-icon">☎</span><strong>ONE CONTACT NUMBER FOR ALL YOUR VEHICLE'S &amp; HEALTH INSURANCE RENEWAL</strong></article>
+                    <article class="qc-usp-card"><span class="qc-usp-no">4</span><span class="qc-usp-icon">★</span><strong>TIED UP COMPANIES WITH CLAIM RATIO SETTLED 98%</strong></article>
+                    <article class="qc-usp-card"><span class="qc-usp-no">5</span><span class="qc-usp-icon">⌂</span><strong>SMALL DAMAGES REPAIRED OVERNIGHT WITH FREE PICK-UP &amp; DROP</strong></article>
+                    <article class="qc-usp-card"><span class="qc-usp-no">6</span><span class="qc-usp-icon">↻</span><strong>NCB WILL CONTINUE EVEN FOR NEW CAR</strong></article>
+                  </div>
+                  <div class="qc-usp-footer">BEST CLAIM SETTLEMENT IN THE INDUSTRY.</div>
+                </section>
               </div>
 
               <!-- Gold CTA Banner -->
@@ -3233,7 +3377,14 @@
       document.getElementById("qcCalloutLeft").innerHTML =
         `<strong>${escapeHtml(state.notes.leftBold)}</strong> ${escapeHtml(state.notes.leftText)}`;
       document.getElementById("qcCalloutRight").innerHTML =
-        `<strong>${escapeHtml(state.notes.rightBold)}</strong> ${escapeHtml(state.notes.rightText)}`;
+        `<strong>${escapeHtml(state.notes.rightBold)}</strong> ${escapeHtml(state.notes.rightText)}
+         <span class="qc-whatsapp-support" aria-label="WhatsApp support">
+           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+             <path d="M20.5 11.7A8.5 8.5 0 0 1 8 18.9L3.5 20l1.2-4.4A8.5 8.5 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="2"/>
+             <path d="M8.8 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.1.4.1.7.6.9 1.4 1.7 2.3 2.2.3.2.5.2.7 0l.7-.8c.2-.2.4-.3.7-.2l1.7.8c.3.1.5.3.5.5 0 .2-.1 1.1-.7 1.7-.6.6-1.4.8-2.3.6-1.1-.2-2.5-.7-4-2.1-1.4-1.3-2.3-2.9-2.5-4.1-.2-.9.1-1.8.7-2.3Z" fill="currentColor"/>
+           </svg>
+           WHATSAPP SUPPORT
+         </span>`;
 
       // CTA
       const cta = getEffectiveCta();
@@ -3365,6 +3516,12 @@
           i.onerror = () => resolve(null);
           i.src = ins.logoPath;
         }) : Promise.resolve(null)));
+        const carBannerImage = await new Promise(resolve => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = () => resolve(null);
+          i.src = "car-banner.jpeg";
+        });
 
         const canvas = document.createElement("canvas");
         canvas.width = CARD_W * scale;
@@ -3391,7 +3548,10 @@
         ctx.fillRect(CARD_W - 92, 0, 92, 10);
 
         // White header with premium spacing
-        ctx.fillStyle = "#ffffff";
+        const headerGradient = ctx.createLinearGradient(34, 10, CARD_W - 34, 116);
+        headerGradient.addColorStop(0, "#FDFBF7");
+        headerGradient.addColorStop(1, "#EAF4FC");
+        ctx.fillStyle = headerGradient;
         ctx.fillRect(0, 10, CARD_W, 106);
         ctx.fillStyle = "#dcaa3d";
         ctx.fillRect(34, 114, CARD_W - 68, 3);
@@ -3407,7 +3567,7 @@
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
         ctx.font = `800 25px ${fontFamily}`;
-        ctx.fillStyle = "#10253f";
+        ctx.fillStyle = "#3B287C";
         ctx.fillText(state.brand.title.toUpperCase(), CARD_W - 34, 50);
         ctx.font = `600 14px ${fontFamily}`;
         ctx.fillStyle = "#72829a";
@@ -3427,6 +3587,11 @@
         ctx.stroke();
 
         // Customer details
+        const leftCustomerW = hw * 0.58;
+        const bannerX = hx + leftCustomerW + 4;
+        const bannerY = hy + 18;
+        const bannerW = hw - leftCustomerW - 30;
+        const bannerH = 132;
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
         ctx.font = `800 32px ${fontFamily}`;
@@ -3434,9 +3599,9 @@
         ctx.fillStyle = "#dcaa3d";
         ctx.fillRect(hx + 26, hy + 23, 5, 38);
         ctx.fillStyle = "#10253f";
-        ctx.fillText(state.customer.name.toUpperCase(), hx + 43, hy + 23, hw - 86);
+        ctx.fillText(state.customer.name.toUpperCase(), hx + 43, hy + 23, leftCustomerW - 52);
 
-        roundRectPath(ctx, hx + 43, hy + 70, hw - 86, 34, 7);
+        roundRectPath(ctx, hx + 43, hy + 70, leftCustomerW - 52, 34, 7);
         ctx.fillStyle = "#edf5f5";
         ctx.fill();
         ctx.strokeStyle = "#bfdad8";
@@ -3446,7 +3611,7 @@
         ctx.fillStyle = "#2f6688";
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillText(state.customer.vehicle, hx + 55, hy + 87, hw - 110);
+        ctx.fillText(state.customer.vehicle, hx + 55, hy + 87, leftCustomerW - 78);
 
         // Reg pill
         ctx.font = `800 16.5px ${fontFamily}`;
@@ -3459,6 +3624,34 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(regText, hx + 43 + regW / 2, hy + 129);
+
+        roundRectPath(ctx, bannerX, bannerY, bannerW, bannerH, 10);
+        ctx.save();
+        ctx.clip();
+        if (carBannerImage) {
+          const srcRatio = carBannerImage.width / carBannerImage.height;
+          const dstRatio = bannerW / bannerH;
+          let sx = 0, sy = 0, sw = carBannerImage.width, sh = carBannerImage.height;
+          if (srcRatio > dstRatio) {
+            sw = carBannerImage.height * dstRatio;
+            sx = (carBannerImage.width - sw) / 2;
+          } else {
+            sh = carBannerImage.width / dstRatio;
+            sy = (carBannerImage.height - sh) / 2;
+          }
+          ctx.drawImage(carBannerImage, sx, sy, sw, sh, bannerX, bannerY, bannerW, bannerH);
+        } else {
+          const bannerGradient = ctx.createLinearGradient(bannerX, bannerY, bannerX + bannerW, bannerY + bannerH);
+          bannerGradient.addColorStop(0, "#10253f");
+          bannerGradient.addColorStop(1, "#16807a");
+          ctx.fillStyle = bannerGradient;
+          ctx.fillRect(bannerX, bannerY, bannerW, bannerH);
+        }
+        ctx.restore();
+        ctx.strokeStyle = "#D4AF37";
+        ctx.lineWidth = 1.5;
+        roundRectPath(ctx, bannerX, bannerY, bannerW, bannerH, 10);
+        ctx.stroke();
 
         roundRectPath(ctx, hx + 26, hy + 168, hw - 52, 24, 6);
         ctx.fillStyle = "#f7fafb";
@@ -3698,36 +3891,109 @@
           ctx.fillText(formatINR(ins.payable), colX(i) + colW / 2, payableY + smallRowH / 2 + 0.5, colW - 8);
         });
 
-        // 5. Right stacked support cards
+        // 5. Right stacked support cards and USP grid
         const supportX = tx + tw + gap, supportY = ty, supportW = rightW;
-        const supportGap = 14, supportH = 274;
-        roundRectPath(ctx, supportX, supportY, supportW, supportH, 12);
-        ctx.fillStyle = "#fff9e8";
+        const cardGap = 10;
+        const leftCardH = 92;
+        const cashlessCardH = 92;
+        const uspY = supportY + leftCardH + cashlessCardH + cardGap * 2;
+        const uspH = ty + th - uspY;
+
+        roundRectPath(ctx, supportX, supportY, supportW, leftCardH, 12);
+        ctx.fillStyle = "#FFF9EC";
         ctx.fill();
-        ctx.strokeStyle = "#e8cf86";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#F3D39C";
+        ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        drawRichParagraph(ctx, state.notes.leftBold, state.notes.leftText, supportX + 16, supportY + 18, supportW - 32, 20, 13);
-        roundRectPath(ctx, supportX + 14, supportY + supportH - 46, supportW - 28, 30, 6);
-        ctx.fillStyle = "#10253f";
+        drawRichParagraph(ctx, state.notes.leftBold, state.notes.leftText, supportX + 14, supportY + 12, supportW - 28, 17.5, 11.5);
+
+        const cashlessY = supportY + leftCardH + cardGap;
+        roundRectPath(ctx, supportX, cashlessY, supportW, cashlessCardH, 12);
+        ctx.fillStyle = "#F0FAF5";
+        ctx.fill();
+        ctx.strokeStyle = "#B7E4C7";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        drawRichParagraph(ctx, "100% Cashless repairs across India", state.notes.rightText, supportX + 14, cashlessY + 12, supportW - 28, 17.5, 11.5);
+        roundRectPath(ctx, supportX + 12, cashlessY + cashlessCardH - 34, supportW - 24, 24, 6);
+        ctx.fillStyle = "#25D366";
         ctx.fill();
         ctx.fillStyle = "#ffffff";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = `800 11px ${fontFamily}`;
-        ctx.fillText("WHATSAPP SUPPORT", supportX + supportW / 2, supportY + supportH - 31);
+        ctx.font = `800 10px ${fontFamily}`;
+        ctx.fillText("●  WHATSAPP SUPPORT", supportX + supportW / 2, cashlessY + cashlessCardH - 22);
 
-        const support2Y = supportY + supportH + supportGap;
-        roundRectPath(ctx, supportX, support2Y, supportW, 300, 12);
-        ctx.fillStyle = "#f1f8f4";
+        roundRectPath(ctx, supportX, uspY, supportW, uspH, 12);
+        ctx.fillStyle = "#F8FAFC";
         ctx.fill();
-        ctx.strokeStyle = "#bcdccf";
+        ctx.strokeStyle = "#D4AF37";
+        ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.textAlign = "left";
-        ctx.textBaseline = "top";
-        drawRichParagraph(ctx, state.notes.rightBold, state.notes.rightText, supportX + 16, support2Y + 18, supportW - 32, 20, 13);
+        ctx.fillStyle = "#0F2942";
+        ctx.fillRect(supportX, uspY, supportW, 34);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `800 11px ${fontFamily}`;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("WHY CHOOSE US? (OUR USP)", supportX + supportW / 2, uspY + 17);
+
+        const uspItems = [
+          "100% CASHLESS GARAGE",
+          "HELP YOU AT TIME CLAIM",
+          "ONE CONTACT NUMBER FOR ALL VEHICLE'S & HEALTH INSURANCE RENEWAL",
+          "TIED UP COMPANIES WITH CLAIM RATIO SETTLED 98%",
+          "SMALL DAMAGES REPAIRED OVERNIGHT WITH FREE PICK-UP & DROP",
+          "NCB WILL CONTINUE EVEN FOR NEW CAR"
+        ];
+        const uspGridY = uspY + 44;
+        const uspFooterH = 28;
+        const uspGridH = uspH - 44 - uspFooterH;
+        const uspCellW = (supportW - 24) / 2;
+        const uspCellH = (uspGridH - 18) / 3;
+        uspItems.forEach((text, i) => {
+          const row = Math.floor(i / 2);
+          const col = i % 2;
+          const x = supportX + 8 + col * (uspCellW + 8);
+          const y = uspGridY + row * (uspCellH + 6);
+          roundRectPath(ctx, x, y, uspCellW, uspCellH, 7);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.shadowColor = "rgba(15,41,66,0.08)";
+          ctx.shadowBlur = 5;
+          ctx.shadowOffsetY = 2;
+          ctx.strokeStyle = "#edf1f5";
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+          ctx.beginPath();
+          ctx.arc(x + 13, y + 13, 9, 0, Math.PI * 2);
+          ctx.fillStyle = "#F0C040";
+          ctx.fill();
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = `900 8.5px ${fontFamily}`;
+          ctx.fillStyle = "#10253f";
+          ctx.fillText(String(i + 1), x + 13, y + 13);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.font = `800 8px ${fontFamily}`;
+          ctx.fillStyle = "#10253f";
+          wrapLines(ctx, text, uspCellW - 32).slice(0, 4).forEach((line, li) => {
+            ctx.fillText(line, x + 28, y + 7 + li * 9.5);
+          });
+        });
+        ctx.fillStyle = "#0F2942";
+        ctx.fillRect(supportX, uspY + uspH - uspFooterH, supportW, uspFooterH);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `900 8.5px ${fontFamily}`;
+        ctx.fillStyle = "#F0C040";
+        ctx.fillText("BEST CLAIM SETTLEMENT IN THE INDUSTRY.", supportX + supportW / 2, uspY + uspH - uspFooterH / 2);
 
         // 6. Full-width premium CTA
         const ctaY = ty + th + 16, ctaH = 94;
