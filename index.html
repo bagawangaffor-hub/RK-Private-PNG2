@@ -879,6 +879,12 @@
       display: grid;
       align-items: center;
       padding: 0 10px;
+      table-layout: fixed;
+    }
+
+    .qc-row-label {
+      padding-right: 12px;
+      white-space: nowrap;
     }
 
     /* Insurer Header Row */
@@ -1156,8 +1162,10 @@
     }
 
     .qc-row-payable .qc-cell-num.best {
-      background: #f5b720;
-      color: #061d3f;
+      background: #0F2942;
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 8px 16px;
     }
 
     /* 5. Callout Boxes */
@@ -1648,27 +1656,28 @@
     }
 
     .qc-customer-col {
-      flex: 0 0 58%;
-      width: 58%;
+      flex: 0 0 56%;
+      width: 56%;
     }
 
     .qc-car-banner {
-      flex: 0 0 38%;
-      width: 38%;
+      flex: 0 0 44%;
+      width: 44%;
       min-height: 118px;
-      overflow: hidden;
       border-radius: 10px;
       background: linear-gradient(135deg, #10253f, #16807a);
       border: 1px solid rgba(212, 175, 55, 0.72);
       box-shadow: 0 8px 18px rgba(16, 37, 63, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .qc-car-banner img {
       width: 100%;
-      height: 118px;
+      height: auto;
       display: block;
-      object-fit: cover;
-      object-position: center;
+      object-fit: contain;
       border-radius: 10px;
     }
 
@@ -1765,19 +1774,24 @@
       font-size: 10px;
     }
 
-    .qc-hero::after {
-      content: "SHARE RC / COPY  •  PAYMENT LINK  •  POLICY ISSUANCE";
-      display: block;
+    .qc-process-pill {
+      width: 92%;
       margin-top: 8px;
-      padding: 8px 10px;
+      padding: 7px 8px;
       border: 1px solid #d7e1e9;
       border-radius: 7px;
       background: #f7fafb;
       color: var(--q-navy-2);
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
-      letter-spacing: 0.055em;
+      letter-spacing: 0.035em;
       text-align: center;
+      white-space: nowrap;
+    }
+
+    .qc-process-pill span {
+      color: var(--q-accent);
+      margin: 0 3px;
     }
 
     .qc-table-card {
@@ -1968,13 +1982,17 @@
     }
 
     .qc-callout-amber {
-      background: linear-gradient(145deg, #fffaf0, #fff4d9);
-      border: 1px solid #e8cf86;
+      background: #FFF9EC;
+      border: 1.5px solid #F3D39C;
+      border-radius: 10px;
+      padding: 14px;
     }
 
     .qc-callout-green {
-      background: linear-gradient(145deg, #f4fbf8, #eaf6f1);
-      border: 1px solid #bcdccf;
+      background: #F0FAF5;
+      border: 1.5px solid #B7E4C7;
+      border-radius: 10px;
+      padding: 14px;
     }
 
     .qc-whatsapp-support {
@@ -1999,6 +2017,13 @@
       background: #F8FAFC;
       overflow: hidden;
       box-shadow: 0 8px 18px rgba(15, 41, 66, 0.07);
+    }
+
+    .qc-usp img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
     }
 
     .qc-usp-header {
@@ -2439,9 +2464,10 @@
                     <div class="qc-customer-name" id="qcCustomerName">Ravi Kumar</div>
                     <div class="qc-vehicle-name" id="qcVehicleName">Hyundai Creta 1.5 SX</div>
                     <div class="qc-reg-pill" id="qcRegPill">KA01AB1234</div>
+                    <div class="qc-process-pill">SHARE RC / COPY <span>•</span> PAYMENT LINK <span>•</span> POLICY ISSUANCE</div>
                   </div>
                   <div class="qc-car-banner">
-                    <img src="car-banner.jpeg" alt="Insurance coverage vehicle banner" />
+                    <img src="assets/car-banner.png" alt="Insurance coverage vehicle banner" />
                   </div>
                 </div>
               </div>
@@ -2456,16 +2482,7 @@
                 <div class="qc-callout qc-callout-amber" id="qcCalloutLeft"></div>
                 <div class="qc-callout qc-callout-green" id="qcCalloutRight"></div>
                 <section class="qc-usp" aria-label="Why choose us">
-                  <div class="qc-usp-header">WHY CHOOSE US? <span>(OUR USP)</span></div>
-                  <div class="qc-usp-grid">
-                    <article class="qc-usp-card"><span class="qc-usp-no">1</span><span class="qc-usp-icon">✦</span><strong>100% CASHLESS GARAGE</strong></article>
-                    <article class="qc-usp-card"><span class="qc-usp-no">2</span><span class="qc-usp-icon">◆</span><strong>HELP YOU AT TIME CLAIM</strong></article>
-                    <article class="qc-usp-card"><span class="qc-usp-no">3</span><span class="qc-usp-icon">☎</span><strong>ONE CONTACT NUMBER FOR ALL YOUR VEHICLE'S &amp; HEALTH INSURANCE RENEWAL</strong></article>
-                    <article class="qc-usp-card"><span class="qc-usp-no">4</span><span class="qc-usp-icon">★</span><strong>TIED UP COMPANIES WITH CLAIM RATIO SETTLED 98%</strong></article>
-                    <article class="qc-usp-card"><span class="qc-usp-no">5</span><span class="qc-usp-icon">⌂</span><strong>SMALL DAMAGES REPAIRED OVERNIGHT WITH FREE PICK-UP &amp; DROP</strong></article>
-                    <article class="qc-usp-card"><span class="qc-usp-no">6</span><span class="qc-usp-icon">↻</span><strong>NCB WILL CONTINUE EVEN FOR NEW CAR</strong></article>
-                  </div>
-                  <div class="qc-usp-footer">BEST CLAIM SETTLEMENT IN THE INDUSTRY.</div>
+                  <img src="assets/why-choose-us.jpeg" alt="Why choose us" />
                 </section>
               </div>
 
@@ -2557,7 +2574,7 @@
       notes: {
         leftBold: "Own damage renewal only.",
         leftText: "Third-party and PA are not included. Your 3-year third-party cover (valid till 19 Dec 2027) must be active.",
-        rightBold: "Cashless repairs across India",
+        rightBold: "100% Cashless repairs across India",
         rightText: "at the insurer's network garages",
         autoCtaText: true,
         ctaHeadline: "",
@@ -3518,9 +3535,10 @@
         }) : Promise.resolve(null)));
         const carBannerImage = await new Promise(resolve => {
           const i = new Image();
+          i.crossOrigin = "anonymous";
           i.onload = () => resolve(i);
           i.onerror = () => resolve(null);
-          i.src = "car-banner.jpeg";
+          i.src = "assets/car-banner.png";
         });
 
         const canvas = document.createElement("canvas");
@@ -3587,10 +3605,10 @@
         ctx.stroke();
 
         // Customer details
-        const leftCustomerW = hw * 0.58;
-        const bannerX = hx + leftCustomerW + 4;
+        const leftCustomerW = hw * 0.56;
+        const bannerX = hx + leftCustomerW + 8;
         const bannerY = hy + 18;
-        const bannerW = hw - leftCustomerW - 30;
+        const bannerW = hw - leftCustomerW - 38;
         const bannerH = 132;
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
@@ -3625,6 +3643,16 @@
         ctx.textBaseline = "middle";
         ctx.fillText(regText, hx + 43 + regW / 2, hy + 129);
 
+        roundRectPath(ctx, hx + 43, hy + 154, leftCustomerW - 52, 24, 6);
+        ctx.fillStyle = "#f7fafb";
+        ctx.fill();
+        ctx.strokeStyle = "#d7e1e9";
+        ctx.stroke();
+        ctx.fillStyle = "#1c3d63";
+        ctx.textAlign = "center";
+        ctx.font = `800 8.5px ${fontFamily}`;
+        ctx.fillText("SHARE RC / COPY  •  PAYMENT LINK  •  POLICY ISSUANCE", hx + 43 + (leftCustomerW - 52) / 2, hy + 169);
+
         roundRectPath(ctx, bannerX, bannerY, bannerW, bannerH, 10);
         ctx.save();
         ctx.clip();
@@ -3652,16 +3680,6 @@
         ctx.lineWidth = 1.5;
         roundRectPath(ctx, bannerX, bannerY, bannerW, bannerH, 10);
         ctx.stroke();
-
-        roundRectPath(ctx, hx + 26, hy + 168, hw - 52, 24, 6);
-        ctx.fillStyle = "#f7fafb";
-        ctx.fill();
-        ctx.strokeStyle = "#d7e1e9";
-        ctx.stroke();
-        ctx.fillStyle = "#1c3d63";
-        ctx.textAlign = "center";
-        ctx.font = `800 10.5px ${fontFamily}`;
-        ctx.fillText("SHARE RC / COPY  •  PAYMENT LINK  •  POLICY ISSUANCE", hx + hw / 2, hy + 184);
 
         // 4. Asymmetric comparison table (1.35fr left / 0.9fr right)
         const fullTx = 31, fullTw = CARD_W - 62;
@@ -3855,7 +3873,7 @@
         ctx.textAlign = "left";
         ctx.font = `800 18px ${fontFamily}`;
         ctx.fillStyle = "#0b2447";
-        ctx.fillText("Total premium", labelX, comboY + comboH / 2);
+        ctx.fillText("Total premium", labelX, comboY + comboH / 2, labelW - 32);
 
         ctx.textAlign = "center";
         ctx.font = `800 21px ${fontFamily}`;
@@ -3869,7 +3887,7 @@
         ctx.textAlign = "left";
         ctx.font = `800 17px ${fontFamily}`;
         ctx.fillStyle = "#0b2447";
-        ctx.fillText("Total Cashback", labelX, cashbackY + smallRowH / 2);
+        ctx.fillText("Total Cashback", labelX, cashbackY + smallRowH / 2, labelW - 32);
         ctx.textAlign = "center";
         calc.insurers.forEach((ins, i) => {
           ctx.fillStyle = "#0b2447";
@@ -3878,16 +3896,16 @@
 
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(innerX, payableY, innerW, smallRowH);
-        ctx.fillStyle = "#f5b720";
+        ctx.fillStyle = "#0F2942";
         roundRectPath(ctx, colX(bestIdx) + 4, payableY + 3, colW - 8, smallRowH - 6, 8);
         ctx.fill();
         ctx.textAlign = "left";
         ctx.font = `800 17px ${fontFamily}`;
         ctx.fillStyle = "#0b2447";
-        ctx.fillText("Payable Amount", labelX, payableY + smallRowH / 2);
+        ctx.fillText("Payable Amount", labelX, payableY + smallRowH / 2, labelW - 32);
         ctx.textAlign = "center";
         calc.insurers.forEach((ins, i) => {
-          ctx.fillStyle = i === bestIdx ? "#061d3f" : "#0b2447";
+          ctx.fillStyle = i === bestIdx ? "#FFFFFF" : "#0b2447";
           ctx.fillText(formatINR(ins.payable), colX(i) + colW / 2, payableY + smallRowH / 2 + 0.5, colW - 8);
         });
 
@@ -3929,71 +3947,35 @@
         ctx.fillText("●  WHATSAPP SUPPORT", supportX + supportW / 2, cashlessY + cashlessCardH - 22);
 
         roundRectPath(ctx, supportX, uspY, supportW, uspH, 12);
-        ctx.fillStyle = "#F8FAFC";
-        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        const uspImage = await new Promise(resolve => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = () => resolve(null);
+          i.src = "assets/why-choose-us.jpeg";
+        });
+        if (uspImage) {
+          const srcRatio = uspImage.width / uspImage.height;
+          const dstRatio = supportW / uspH;
+          let sx = 0, sy = 0, sw = uspImage.width, sh = uspImage.height;
+          if (srcRatio > dstRatio) {
+            sw = uspImage.height * dstRatio;
+            sx = (uspImage.width - sw) / 2;
+          } else {
+            sh = uspImage.width / dstRatio;
+            sy = (uspImage.height - sh) / 2;
+          }
+          ctx.drawImage(uspImage, sx, sy, sw, sh, supportX, uspY, supportW, uspH);
+        } else {
+          ctx.fillStyle = "#F8FAFC";
+          ctx.fillRect(supportX, uspY, supportW, uspH);
+        }
+        ctx.restore();
         ctx.strokeStyle = "#D4AF37";
         ctx.lineWidth = 1.5;
+        roundRectPath(ctx, supportX, uspY, supportW, uspH, 12);
         ctx.stroke();
-        ctx.fillStyle = "#0F2942";
-        ctx.fillRect(supportX, uspY, supportW, 34);
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.font = `800 11px ${fontFamily}`;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText("WHY CHOOSE US? (OUR USP)", supportX + supportW / 2, uspY + 17);
-
-        const uspItems = [
-          "100% CASHLESS GARAGE",
-          "HELP YOU AT TIME CLAIM",
-          "ONE CONTACT NUMBER FOR ALL VEHICLE'S & HEALTH INSURANCE RENEWAL",
-          "TIED UP COMPANIES WITH CLAIM RATIO SETTLED 98%",
-          "SMALL DAMAGES REPAIRED OVERNIGHT WITH FREE PICK-UP & DROP",
-          "NCB WILL CONTINUE EVEN FOR NEW CAR"
-        ];
-        const uspGridY = uspY + 44;
-        const uspFooterH = 28;
-        const uspGridH = uspH - 44 - uspFooterH;
-        const uspCellW = (supportW - 24) / 2;
-        const uspCellH = (uspGridH - 18) / 3;
-        uspItems.forEach((text, i) => {
-          const row = Math.floor(i / 2);
-          const col = i % 2;
-          const x = supportX + 8 + col * (uspCellW + 8);
-          const y = uspGridY + row * (uspCellH + 6);
-          roundRectPath(ctx, x, y, uspCellW, uspCellH, 7);
-          ctx.fillStyle = "#ffffff";
-          ctx.fill();
-          ctx.shadowColor = "rgba(15,41,66,0.08)";
-          ctx.shadowBlur = 5;
-          ctx.shadowOffsetY = 2;
-          ctx.strokeStyle = "#edf1f5";
-          ctx.stroke();
-          ctx.shadowBlur = 0;
-          ctx.shadowOffsetY = 0;
-          ctx.beginPath();
-          ctx.arc(x + 13, y + 13, 9, 0, Math.PI * 2);
-          ctx.fillStyle = "#F0C040";
-          ctx.fill();
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.font = `900 8.5px ${fontFamily}`;
-          ctx.fillStyle = "#10253f";
-          ctx.fillText(String(i + 1), x + 13, y + 13);
-          ctx.textAlign = "left";
-          ctx.textBaseline = "top";
-          ctx.font = `800 8px ${fontFamily}`;
-          ctx.fillStyle = "#10253f";
-          wrapLines(ctx, text, uspCellW - 32).slice(0, 4).forEach((line, li) => {
-            ctx.fillText(line, x + 28, y + 7 + li * 9.5);
-          });
-        });
-        ctx.fillStyle = "#0F2942";
-        ctx.fillRect(supportX, uspY + uspH - uspFooterH, supportW, uspFooterH);
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.font = `900 8.5px ${fontFamily}`;
-        ctx.fillStyle = "#F0C040";
-        ctx.fillText("BEST CLAIM SETTLEMENT IN THE INDUSTRY.", supportX + supportW / 2, uspY + uspH - uspFooterH / 2);
 
         // 6. Full-width premium CTA
         const ctaY = ty + th + 16, ctaH = 94;
